@@ -155,14 +155,6 @@ class _PinLockScreenState extends State<PinLockScreen> {
                     if (val.length == 6) _verifyPin();
                   },
                 ),
-                const SizedBox(height: 16),
-                ElevatedButton(
-                  onPressed: _verifyPin,
-                  style: ElevatedButton.styleFrom(
-                    padding: const EdgeInsets.symmetric(vertical: 16),
-                  ),
-                  child: const Text('Buka Aplikasi'),
-                ),
                 if (_canUseBiometric) ...[
                   const SizedBox(height: 12),
                   OutlinedButton.icon(
