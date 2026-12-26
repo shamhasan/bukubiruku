@@ -7,7 +7,6 @@ import 'package:money_tracker_app/transaction/domain/entities/transaction.dart';
 import 'package:money_tracker_app/transaction/domain/repository_interface/transaction_repository.dart';
 
 class TransactionRepositoryImplementation implements TransactionRepository {
-  // final TransactionRemoteDatasource remoteDatasource;
   final ReceiptScannerService scannerService;
   final TransactionLocalDatasource localDatasource;
 

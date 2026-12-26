@@ -420,9 +420,9 @@ class _DetailScreenState extends State<DetailScreen> {
 }
 
 class PieChartIndicator extends StatelessWidget {
-  PieChartIndicator({super.key, required this.title, required this.color});
-  String title;
-  Color color;
+  const PieChartIndicator({super.key, required this.title, required this.color});
+  final String title;
+  final Color color;
 
   @override
   Widget build(BuildContext context) {

@@ -23,10 +23,20 @@ class TransactionProvider extends ChangeNotifier {
     required this.scanReceiptUseCase,
   });
 
-  String? _userId;
+  String? _userId = 'local_user';
 
   List<Transaction> _transactions = [];
   List<Transaction> get transactions => _transactions;
+
+  double get totalIncome => _transactions
+      .where((t) => t.type.toLowerCase() == 'income')
+      .fold(0.0, (sum, t) => sum + t.amount);
+
+  double get totalExpense => _transactions
+      .where((t) => t.type.toLowerCase() == 'expense')
+      .fold(0.0, (sum, t) => sum + t.amount);
+
+  double get balance => totalIncome - totalExpense;
 
   bool _isLoading = false;
   bool get isLoading => _isLoading;

@@ -166,32 +166,8 @@ class _EditTransactionScreenState extends State<EditTransactionScreen> {
                         transactionDate: DateTime.now(),
                       );
 
-                      if (widget.transaction.type == 'income') {
-                        authP.currentUser?.balance -= widget.transaction.amount;
-                        authP.currentUser?.totalIncome -=
-                            widget.transaction.amount;
-                      } else {
-                        authP.currentUser?.balance += widget.transaction.amount;
-                        authP.currentUser?.totalExpense -=
-                            widget.transaction.amount;
-                      }
-
-                      if (transaction.type == 'income') {
-                        authP.currentUser?.balance += transaction.amount;
-                        authP.currentUser?.totalIncome += transaction.amount;
-                      } else {
-                        authP.currentUser?.balance -= transaction.amount;
-                        authP.currentUser?.totalExpense += transaction.amount;
-                      }
-
                       transactionP.updateTransaction(transaction);
                       if (mounted) {
-                        authP.updateAmount(
-                          authP.currentUser!.id,
-                          authP.currentUser!.balance,
-                          authP.currentUser!.totalIncome,
-                          authP.currentUser!.totalExpense,
-                        );
                         ScaffoldMessenger.of(context).showSnackBar(
                           const SnackBar(
                             content: Text('Transaction updated successfully'),
