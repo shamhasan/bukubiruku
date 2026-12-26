@@ -1,0 +1,1676 @@
+<!-- index.html · BukuBiruKu Landing Page · Cloud Hero + Seamless Gradient + Lerp Disperse Parallax + Transparent Navbar + Interactive 9:16 Demo · 2026-12-27 -->
+<!doctype html>
+<html lang="id" data-theme="light">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>BukuBiruKu — Catat Keuangan Tanpa Beban</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0B3B8C;
+            --on-primary: #FFFFFF;
+            --grad-start: #0B4FC4;
+            --grad-mid: #3A86E8;
+            --grad-end: #B7E4F9;
+            --accent: #DDF45B;
+            --on-accent: #0F172A;
+            --bg: #F4F6FB;
+            --surface: #FFFFFF;
+            --surface-alt: #E9EEF8;
+            --text: #0F172A;
+            --muted: #475569;
+            --border: #CBD5E1;
+            --success: #0F766E;
+            --success-bg: #CCFBF1;
+            --error: #BE123C;
+            --error-bg: #FFE4E6;
+            --glass: rgba(15, 23, 42, 0.82);
+            --glass-text: #FFFFFF;
+            --shadow-sm: 0 6px 20px rgba(7, 31, 79, .08);
+            --shadow-md: 0 20px 50px rgba(7, 31, 79, .18);
+            --footer-bg: #F4F6FB;
+            --footer-img-filter: brightness(1.05);
+            --font: 'Plus Jakarta Sans', system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        }
+
+        [data-theme="dark"] {
+            --primary: #7AA7FF;
+            --on-primary: #071530;
+            --grad-start: #040B1F;
+            --grad-mid: #0C2559;
+            --grad-end: #143A78;
+            --accent: #E8F568;
+            --on-accent: #0F172A;
+            --bg: #070E1F;
+            --surface: #0F1930;
+            --surface-alt: #172544;
+            --text: #F1F5F9;
+            --muted: #94A3B8;
+            --border: #25375C;
+            --success: #34D399;
+            --success-bg: rgba(52, 211, 153, .14);
+            --error: #FB7185;
+            --error-bg: rgba(251, 113, 133, .14);
+            --glass: rgba(15, 25, 48, 0.88);
+            --glass-text: #F1F5F9;
+            --shadow-sm: none;
+            --shadow-md: 0 20px 50px rgba(0, 0, 0, .48);
+            --footer-bg: #050B1A;
+            --footer-img-filter: brightness(0.45) contrast(1.15);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font);
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.55;
+            overflow-x: hidden;
+            transition: background .25s, color .25s;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button {
+            font-family: var(--font);
+        }
+
+        svg {
+            display: block;
+            flex-shrink: 0;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Navbar: transparan di atas, glass saat di-scroll */
+        .nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 60;
+            background: transparent;
+            border-bottom: 1px solid transparent;
+            transition: background .3s ease, border-color .3s ease, backdrop-filter .3s ease;
+        }
+
+        .nav.scrolled {
+            background: color-mix(in srgb, var(--surface) 78%, transparent);
+            backdrop-filter: blur(12px);
+            border-bottom-color: color-mix(in srgb, var(--border) 60%, transparent);
+        }
+
+        .nav:not(.scrolled) .brand,
+        .nav:not(.scrolled) .nav-links a {
+            color: #FFFFFF;
+        }
+
+        .nav:not(.scrolled) .theme-toggle {
+            background: rgba(255, 255, 255, .16);
+            border-color: rgba(255, 255, 255, .28);
+            color: #FFFFFF;
+        }
+
+        .nav-inner {
+            height: 64px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 800;
+            font-size: 18px;
+            letter-spacing: -.3px;
+            transition: color .25s;
+        }
+
+        .brand-mark {
+            width: 32px;
+            height: 32px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #061A44, #0E4AC4);
+            color: #FFFFFF;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 24px;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--muted);
+        }
+
+        .nav-links a {
+            transition: color .2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav:not(.scrolled) .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn {
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 11px 20px;
+            border-radius: 999px;
+            font-size: 14px;
+            font-weight: 700;
+            border: 0;
+            transition: transform .18s, box-shadow .18s;
+            min-height: 44px;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .btn:active {
+            transform: scale(.96);
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: var(--on-primary);
+        }
+
+        .btn-accent {
+            background: var(--accent);
+            color: var(--on-accent);
+            box-shadow: 0 10px 26px rgba(221, 244, 91, .35);
+        }
+
+        .btn-sm {
+            padding: 8px 15px;
+            min-height: 38px;
+            font-size: 13px;
+        }
+
+        .theme-toggle {
+            width: 38px;
+            height: 38px;
+            border-radius: 999px;
+            border: 1px solid var(--border);
+            background: var(--surface);
+            color: var(--text);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            transition: background .25s, border-color .25s, color .25s;
+        }
+
+        /* ================= CLOUD HERO (SEAMLESS GRADIENT) ================= */
+        .cloud-hero {
+            position: relative;
+            min-height: 100vh;
+            padding: 96px 0 110px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(180deg,
+                    var(--grad-start) 0%,
+                    var(--grad-mid) 46%,
+                    var(--grad-end) 80%,
+                    var(--bg) 100%);
+            overflow: hidden;
+        }
+
+        /* Seamless fade overlay ke section berikutnya */
+        .cloud-hero::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            height: 160px;
+            background: linear-gradient(180deg, transparent 0%, var(--bg) 100%);
+            pointer-events: none;
+            z-index: 3;
+        }
+
+        /* Subtle noise overlay (anti-slop) */
+        .cloud-hero::before,
+        footer::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            opacity: 0.035;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+            z-index: 1;
+        }
+
+        /* Animated Background Clouds */
+        .bg-cloud {
+            position: absolute;
+            pointer-events: none;
+            user-select: none;
+            -webkit-user-drag: none;
+            opacity: .78;
+            will-change: transform, opacity;
+            z-index: 2;
+        }
+
+        .hero-subject-inner img {
+            width: 100%;
+            height: auto;
+            display: block;
+            pointer-events: none;
+            user-select: none;
+            -webkit-user-drag: none;
+        }
+
+        .mk-amt,
+        .mk-stat b,
+        .mk-tx span {
+            font-variant-numeric: tabular-nums;
+        }
+
+        [data-theme="dark"] .bg-cloud {
+            opacity: .32;
+        }
+
+        .bg-cloud.c1 {
+            top: 12%;
+            left: -40px;
+            width: 240px;
+        }
+
+        .bg-cloud.c2 {
+            top: 24%;
+            right: -60px;
+            width: 280px;
+        }
+
+        .bg-cloud.c3 {
+            bottom: 20%;
+            left: -30px;
+            width: 200px;
+        }
+
+        .bg-cloud.c4 {
+            top: 10%;
+            right: 12%;
+            width: 170px;
+        }
+
+        .bg-cloud.c5 {
+            bottom: 16%;
+            right: -40px;
+            width: 230px;
+        }
+
+        @keyframes floatSlow {
+
+            0%,
+            100% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-14px);
+            }
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(22px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-stage {
+            position: relative;
+            z-index: 4;
+            width: 100%;
+            max-width: 980px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 0 20px;
+        }
+
+        /* Giant Headline Behind Subject */
+        .hero-title {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            font-size: clamp(38px, 7.6vw, 84px);
+            line-height: 0.94;
+            font-weight: 900;
+            letter-spacing: -2px;
+            color: var(--accent);
+            text-transform: uppercase;
+            text-shadow: 0 12px 32px rgba(6, 26, 68, 0.25);
+            animation: fadeUp .8s cubic-bezier(.2, .8, .2, 1) both;
+            will-change: transform, opacity;
+        }
+
+        /* Central Floating Person + Cloud */
+        .hero-subject {
+            position: relative;
+            z-index: 2;
+            width: min(440px, 90vw);
+            margin-top: -28px;
+            filter: drop-shadow(0 28px 34px rgba(6, 26, 68, .28));
+            will-change: transform, opacity;
+        }
+
+        .hero-subject-inner {
+            animation: floatSlow 5.5s ease-in-out infinite;
+        }
+
+        /* Floating Glass Cards */
+        .float-card {
+            position: absolute;
+            z-index: 3;
+            background: var(--glass);
+            color: var(--glass-text);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            border-radius: 18px;
+            padding: 14px 16px;
+            box-shadow: var(--shadow-md);
+            will-change: transform, opacity;
+        }
+
+        .fc-left-1 {
+            left: 24px;
+            bottom: 160px;
+            width: 210px;
+        }
+
+        .fc-left-2 {
+            left: 44px;
+            bottom: 64px;
+            width: 230px;
+        }
+
+        .fc-right {
+            right: 24px;
+            top: 120px;
+            width: 220px;
+        }
+
+        .fc-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .fc-badge {
+            background: var(--accent);
+            color: var(--on-accent);
+            font-size: 10px;
+            font-weight: 800;
+            padding: 3px 8px;
+            border-radius: 999px;
+        }
+
+        .fc-mini-card {
+            margin-top: 10px;
+            height: 74px;
+            border-radius: 12px;
+            padding: 10px;
+            background: linear-gradient(135deg, #0E4AC4, #34D399);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            font-size: 10px;
+        }
+
+        .hero-cta-bar {
+            position: relative;
+            z-index: 4;
+            margin-top: 6px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            justify-content: center;
+            will-change: transform, opacity;
+        }
+
+        .hero-sub {
+            position: relative;
+            z-index: 4;
+            margin-top: 14px;
+            text-align: center;
+            font-size: 14px;
+            font-weight: 600;
+            color: #0F172A;
+            opacity: .78;
+            will-change: transform, opacity;
+        }
+
+        [data-theme="dark"] .hero-sub {
+            color: #CBD5E1;
+        }
+
+        /* ================= INTERACTIVE DEMO SECTION ================= */
+        section {
+            padding: 76px 0;
+        }
+
+        .sec-center {
+            text-align: center;
+            max-width: 640px;
+            margin: 0 auto 40px;
+        }
+
+        .sec-tag {
+            display: inline-block;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: .6px;
+            color: var(--primary);
+            margin-bottom: 8px;
+        }
+
+        .sec-center h2 {
+            font-size: clamp(24px, 3vw, 36px);
+            letter-spacing: -.5px;
+            margin-bottom: 10px;
+        }
+
+        .sec-center p {
+            color: var(--muted);
+            font-size: 15px;
+        }
+
+        .demo-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 44px;
+            align-items: center;
+        }
+
+        /* 9:16 Portrait Interactive Phone */
+        .mockup-phone {
+            width: 315px;
+            aspect-ratio: 9 / 16;
+            max-width: 100%;
+            margin: 0 auto;
+            background: var(--bg);
+            color: var(--text);
+            border-radius: 32px;
+            border: 7px solid #0F172A;
+            box-shadow: var(--shadow-md);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            text-align: left;
+        }
+
+        .mk-status {
+            height: 22px;
+            padding: 0 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 10px;
+            font-weight: 600;
+            color: #fff;
+            background: #061A44;
+            flex-shrink: 0;
+        }
+
+        .mk-scroll {
+            flex: 1;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            padding-bottom: 74px;
+            scrollbar-width: none;
+            animation: fadeUp .25s ease;
+        }
+
+        .mk-scroll::-webkit-scrollbar {
+            display: none;
+        }
+
+        .mk-hero {
+            background: linear-gradient(155deg, #061A44, #0E4AC4);
+            color: #FFFFFF;
+            padding: 8px 14px 16px;
+            border-radius: 0 0 22px 22px;
+            flex-shrink: 0;
+        }
+
+        .mk-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .mk-av,
+        .mk-lock {
+            width: 28px;
+            height: 28px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, .18);
+            border: 1px solid rgba(255, 255, 255, .24);
+            color: #FFFFFF;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .mk-label {
+            font-size: 10.5px;
+            opacity: .82;
+            text-align: center;
+        }
+
+        .mk-amt {
+            font-size: 23px;
+            font-weight: 800;
+            text-align: center;
+            margin: 2px 0 10px;
+            letter-spacing: -.4px;
+        }
+
+        .mk-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 7px;
+        }
+
+        .mk-stat {
+            background: rgba(255, 255, 255, .14);
+            border-radius: 11px;
+            padding: 7px 9px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 9.5px;
+        }
+
+        .mk-stat-dot {
+            width: 20px;
+            height: 20px;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .mk-stat b {
+            display: block;
+            font-size: 11px;
+        }
+
+        .mk-actions {
+            display: flex;
+            gap: 6px;
+            padding: 10px 14px 2px;
+            flex-shrink: 0;
+        }
+
+        .mk-act {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            padding: 8px 6px;
+            border-radius: 11px;
+            border: 1px solid var(--border);
+            background: var(--surface);
+            color: var(--text);
+            font-size: 11px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .mk-act.primary {
+            background: var(--accent);
+            color: var(--on-accent);
+            border-color: transparent;
+        }
+
+        .mk-tabs {
+            margin: 9px 14px 6px;
+            background: var(--surface-alt);
+            border: 1px solid var(--border);
+            border-radius: 999px;
+            padding: 3px;
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 3px;
+            flex-shrink: 0;
+        }
+
+        .mk-tab {
+            border: 0;
+            background: transparent;
+            color: var(--muted);
+            font-size: 10.5px;
+            font-weight: 600;
+            padding: 5px 2px;
+            border-radius: 999px;
+            cursor: pointer;
+        }
+
+        .mk-tab.active {
+            background: var(--primary);
+            color: var(--on-primary);
+            font-weight: 700;
+        }
+
+        .mk-sec-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 6px 14px;
+            font-size: 12px;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .mk-sec-head button {
+            border: 0;
+            background: transparent;
+            font-size: 10.5px;
+            font-weight: 700;
+            color: var(--primary);
+            cursor: pointer;
+        }
+
+        .mk-list {
+            padding: 0 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .mk-tx {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 8px 10px;
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            font-size: 11.5px;
+            cursor: pointer;
+            transition: transform .12s;
+        }
+
+        .mk-tx:active {
+            transform: scale(.98);
+        }
+
+        .mk-tx-ico {
+            width: 30px;
+            height: 30px;
+            border-radius: 9px;
+            background: var(--surface-alt);
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .mk-tx-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .mk-tx-info b {
+            display: block;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .mk-tx-info small {
+            display: block;
+            color: var(--muted);
+            font-size: 10px;
+        }
+
+        .mk-tx .in {
+            color: var(--success);
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .mk-tx .out {
+            color: var(--error);
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .mk-nav {
+            position: absolute;
+            bottom: 10px;
+            left: 16px;
+            right: 16px;
+            height: 46px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 999px;
+            box-shadow: var(--shadow-sm);
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            align-items: center;
+            padding: 0 8px;
+            overflow: visible;
+        }
+
+        .mk-nav-item {
+            border: 0;
+            background: transparent;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 1px;
+            font-size: 9px;
+            font-weight: 600;
+            color: var(--muted);
+            padding: 4px 10px;
+            border-radius: 999px;
+            justify-self: center;
+            cursor: pointer;
+        }
+
+        .mk-nav-item.active {
+            background: var(--primary);
+            color: var(--on-primary);
+        }
+
+        .mk-fab {
+            width: 46px;
+            height: 46px;
+            border-radius: 999px;
+            border: 3px solid var(--bg);
+            background: var(--accent);
+            color: var(--on-accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 6px 14px rgba(7, 31, 79, .22);
+            transform: translateY(-18px);
+            cursor: pointer;
+            transition: transform .15s;
+        }
+
+        .mk-fab:active {
+            transform: translateY(-15px) scale(.94);
+        }
+
+        .mk-toast {
+            position: absolute;
+            bottom: 66px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #0F172A;
+            color: #F8FAFC;
+            padding: 6px 12px;
+            border-radius: 999px;
+            font-size: 10.5px;
+            font-weight: 600;
+            white-space: nowrap;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity .2s;
+            z-index: 10;
+        }
+
+        .mk-toast.show {
+            opacity: 1;
+        }
+
+        .mk-cat-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            padding: 10px 14px;
+        }
+
+        .mk-cat-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 9px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            font-size: 10.5px;
+        }
+
+        .pct {
+            font-size: 10px;
+            font-weight: 700;
+            padding: 2px 7px;
+            border-radius: 999px;
+            display: inline-block;
+        }
+
+        .pct.out {
+            background: var(--error-bg);
+            color: var(--error);
+        }
+
+        .pct.in {
+            background: var(--success-bg);
+            color: var(--success);
+        }
+
+        .bar-bg {
+            height: 5px;
+            border-radius: 999px;
+            background: var(--surface-alt);
+            overflow: hidden;
+        }
+
+        .bar-fill {
+            height: 100%;
+            border-radius: 999px;
+        }
+
+        .bar-fill.out {
+            background: var(--error);
+        }
+
+        .bar-fill.in {
+            background: var(--success);
+        }
+
+        .feat-list {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .feat-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            gap: 14px;
+            align-items: flex-start;
+        }
+
+        .feat-ico {
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            background: var(--surface-alt);
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .feat-card h3 {
+            font-size: 16px;
+            margin-bottom: 4px;
+        }
+
+        .feat-card p {
+            font-size: 14px;
+            color: var(--muted);
+        }
+
+        .cta-box {
+            background: linear-gradient(135deg, #061A44, #0E4AC4);
+            color: #FFFFFF;
+            border-radius: 28px;
+            padding: 48px 28px;
+            text-align: center;
+            box-shadow: var(--shadow-md);
+        }
+
+        .cta-box h2 {
+            font-size: clamp(24px, 3vw, 34px);
+            margin-bottom: 10px;
+        }
+
+        .cta-box p {
+            opacity: .88;
+            max-width: 520px;
+            margin: 0 auto 24px;
+            font-size: 15px;
+        }
+
+        footer {
+            position: relative;
+            background: var(--footer-bg);
+            border-top: 1px solid var(--border);
+            color: var(--muted);
+            font-size: 13px;
+            overflow: hidden;
+            transition: background .25s, border-color .25s;
+        }
+
+        .footer-top {
+            position: relative;
+            z-index: 2;
+            padding: 48px 0 24px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr;
+            gap: 32px;
+            align-items: start;
+        }
+
+        .footer-brand p {
+            margin: 10px 0 18px;
+            max-width: 320px;
+            line-height: 1.6;
+        }
+
+        .footer-cta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .footer-col h4 {
+            color: var(--text);
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .footer-col a {
+            display: block;
+            padding: 4px 0;
+            transition: color .2s;
+        }
+
+        .footer-col a:hover {
+            color: var(--primary);
+        }
+
+        .footer-bottom {
+            margin-top: 32px;
+            padding-top: 16px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 12px;
+            font-size: 12px;
+        }
+
+        .footer-panorama {
+            position: relative;
+            width: 100%;
+            margin-top: -12px;
+            line-height: 0;
+            pointer-events: none;
+            user-select: none;
+        }
+
+        .footer-panorama img {
+            width: 100%;
+            height: clamp(180px, 28vw, 340px);
+            object-fit: cover;
+            object-position: bottom center;
+            display: block;
+            filter: var(--footer-img-filter);
+            -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 48%);
+            mask-image: linear-gradient(to bottom, transparent 0%, black 48%);
+            transition: filter .25s ease;
+        }
+
+        @media (max-width: 720px) {
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 24px;
+            }
+        }
+
+        /* Scroll Reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity .6s ease, transform .6s ease;
+        }
+
+        .reveal.in {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media (max-width: 900px) {
+            .float-card {
+                display: none;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .demo-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .feat-list {
+                text-align: left;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="nav">
+        <div class="container nav-inner">
+            <a href="#" class="brand">
+                <span class="brand-mark">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+                        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+                    </svg>
+                </span>
+                BukuBiruKu
+            </a>
+            <nav class="nav-links">
+                <a href="#demo">Coba Demo</a>
+                <a href="#unduh">Unduh</a>
+            </nav>
+            <div class="nav-actions">
+                <button class="theme-toggle" onclick="toggleTheme()" title="Ganti Tema Terang/Gelap">☀</button>
+                <a href="#unduh" class="btn btn-primary btn-sm">Get Started</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- ================= CLOUD HERO ================= -->
+        <section class="cloud-hero">
+            <img class="bg-cloud c1" src="assets/screenshots/cloud_1.png" alt="" loading="eager">
+            <img class="bg-cloud c2" src="assets/screenshots/cloud_2.png" alt="" loading="eager">
+            <img class="bg-cloud c3" src="assets/screenshots/cloud_1.png" alt="" loading="eager">
+            <img class="bg-cloud c4" src="assets/screenshots/cloud_2.png" alt="" loading="eager">
+            <img class="bg-cloud c5" src="assets/screenshots/cloud_1.png" alt="" loading="eager">
+
+            <div class="hero-stage">
+                <h1 class="hero-title">Catat Keuangan<br>Tanpa Beban</h1>
+
+                <div class="hero-subject">
+                    <div class="hero-subject-inner">
+                        <img src="assets/screenshots/main_hero.png" alt="Bersantai mencatat keuangan dengan BukuBiruKu"
+                            loading="eager">
+                    </div>
+                </div>
+
+                <!-- Floating UI Cards -->
+                <div class="float-card fc-left-1" data-parallax="14">
+                    <div class="fc-row">
+                        <span style="font-size:12px;font-weight:700">Ringan ~15 MB</span>
+                        <span class="fc-badge">APK</span>
+                    </div>
+                    <small style="opacity:.75;font-size:11px;display:block;margin-top:4px">Zero external fonts & icons.
+                        Cepat di HP spek rendah.</small>
+                </div>
+
+                <div class="float-card fc-left-2" data-parallax="22">
+                    <div class="fc-row">
+                        <span style="font-size:12px;font-weight:700">Offline SQLite + PIN</span>
+                        <span style="color:#34D399;font-size:12px">●</span>
+                    </div>
+                    <small style="opacity:.75;font-size:11px;display:block;margin-top:4px">Data tersimpan privat di
+                        perangkatmu tanpa akun.</small>
+                </div>
+
+                <div class="float-card fc-right" data-parallax="-18">
+                    <div class="fc-row">
+                        <span style="font-size:11px;opacity:.8">Saldo Tersedia</span>
+                        <span class="fc-badge">Active</span>
+                    </div>
+                    <div style="font-size:20px;font-weight:800;margin-top:4px;color:var(--accent)">Rp 1.660.000</div>
+                    <div class="fc-mini-card">
+                        <div class="fc-row"><span>Scan Struk AI</span><span>•••</span></div>
+                        <div style="font-weight:700;font-size:11px">Otomatis terisi →</div>
+                    </div>
+                </div>
+
+                <div class="hero-cta-bar">
+                    <a href="#demo" class="btn btn-accent">Coba Demo Interaktif ↓</a>
+                    <a href="#unduh" class="btn" style="background:rgba(15,23,42,.82);color:#fff">Unduh APK</a>
+                </div>
+                <div class="hero-sub">Open-source Flutter Expense Tracker · Offline-first · Mode Terang & Gelap</div>
+            </div>
+        </section>
+
+        <!-- ================= INTERACTIVE 9:16 DEMO ================= -->
+        <section id="demo">
+            <div class="container">
+                <div class="sec-center reveal">
+                    <span class="sec-tag">Interactive Preview</span>
+                    <h2>Coba Langsung Alur 4 Layar di Bawah</h2>
+                    <p>Klik tab filter, tombol <b>+</b> di tengah navbar, <b>Scan Struk</b>, atau salah satu transaksi
+                        untuk melihat detailnya.</p>
+                </div>
+
+                <div class="demo-grid reveal">
+                    <div class="mockup-phone" aria-label="Pratinjau interaktif aplikasi BukuBiruKu">
+                        <div class="mk-status"><span>19:15</span><span>5G · 92%</span></div>
+
+                        <!-- VIEW 1: HOME -->
+                        <div class="mk-scroll" id="mk-view-home">
+                            <div class="mk-hero">
+                                <div class="mk-top">
+                                    <button class="mk-av" onclick="mkToast('Profil & Pengaturan')"
+                                        title="Profil">IH</button>
+                                    <b style="font-size:12px">BukuBiruKu</b>
+                                    <button class="mk-lock" onclick="mkToast('Layar Kunci PIN 4 Digit')"
+                                        title="Kunci PIN">
+                                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none"
+                                            stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                                            <rect x="3" y="11" width="18" height="11" rx="2" />
+                                            <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                                        </svg>
+                                    </button>
+                                </div>
+                                <div class="mk-label">Total Saldo Tersedia [CONTOH]</div>
+                                <div class="mk-amt">Rp 1.660.000</div>
+                                <div class="mk-stats">
+                                    <div class="mk-stat"><span class="mk-stat-dot"
+                                            style="background:rgba(52,211,153,.24);color:#6EE7B7">↓</span>
+                                        <div>Pemasukan<b>Rp 3.500.000</b></div>
+                                    </div>
+                                    <div class="mk-stat"><span class="mk-stat-dot"
+                                            style="background:rgba(251,113,133,.24);color:#FDA4AF">↑</span>
+                                        <div>Pengeluaran<b>Rp 1.840.000</b></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="mk-actions">
+                                <button class="mk-act primary" onclick="switchMkView('add');mkSimulateScan()">Scan
+                                    Struk</button>
+                                <button class="mk-act" onclick="switchMkView('add')">+ Manual</button>
+                            </div>
+
+                            <div class="mk-tabs">
+                                <button class="mk-tab active" onclick="filterMock('all',this)">Semua</button>
+                                <button class="mk-tab" onclick="filterMock('out',this)">Pengeluaran</button>
+                                <button class="mk-tab" onclick="filterMock('in',this)">Pemasukan</button>
+                            </div>
+
+                            <div class="mk-sec-head">Transaksi Terbaru<button onclick="switchMkView('cat')">Lihat
+                                    Kategori ›</button></div>
+                            <div class="mk-list" id="mk-list"></div>
+                        </div>
+
+                        <!-- VIEW 2: KATEGORI -->
+                        <div class="mk-scroll" id="mk-view-cat" style="display:none">
+                            <div class="mk-hero">
+                                <div class="mk-top">
+                                    <button class="mk-lock" onclick="switchMkView('home')">←</button>
+                                    <b style="font-size:12px">Ringkasan Kategori</b>
+                                    <span style="width:28px"></span>
+                                </div>
+                                <div class="mk-label">Total Pengeluaran Tercatat</div>
+                                <div class="mk-amt">Rp 1.840.000</div>
+                            </div>
+                            <div class="mk-cat-grid">
+                                <div class="mk-cat-card"><span class="pct out">32,8%</span><b>Makan & Minum</b><small>Rp
+                                        604.000</small>
+                                    <div class="bar-bg">
+                                        <div class="bar-fill out" style="width:32.8%"></div>
+                                    </div>
+                                </div>
+                                <div class="mk-cat-card"><span class="pct out">27,2%</span><b>Kos</b><small>Rp
+                                        500.000</small>
+                                    <div class="bar-bg">
+                                        <div class="bar-fill out" style="width:27.2%"></div>
+                                    </div>
+                                </div>
+                                <div class="mk-cat-card"><span class="pct out">14,1%</span><b>Belanja</b><small>Rp
+                                        260.000</small>
+                                    <div class="bar-bg">
+                                        <div class="bar-fill out" style="width:14.1%"></div>
+                                    </div>
+                                </div>
+                                <div class="mk-cat-card"><span class="pct in">57,1%</span><b>Gaji</b><small>Rp
+                                        2.000.000</small>
+                                    <div class="bar-bg">
+                                        <div class="bar-fill in" style="width:57.1%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- VIEW 3: TAMBAH TRANSAKSI -->
+                        <div class="mk-scroll" id="mk-view-add" style="display:none;padding:12px 14px 76px;gap:10px">
+                            <div style="display:flex;align-items:center;justify-content:space-between">
+                                <button class="mk-lock"
+                                    style="background:var(--surface-alt);color:var(--text);border-color:var(--border)"
+                                    onclick="switchMkView('home')">←</button>
+                                <b style="font-size:12.5px">Tambah Transaksi</b>
+                                <span style="width:28px"></span>
+                            </div>
+                            <div onclick="mkSimulateScan()"
+                                style="background:linear-gradient(135deg,#061A44,#0E4AC4);color:#fff;border-radius:14px;padding:10px 12px;display:flex;align-items:center;justify-content:space-between;cursor:pointer">
+                                <div><b style="font-size:11.5px;display:block">Scan Struk AI</b><small
+                                        style="font-size:9.5px;opacity:.85">Tap simulasi isi otomatis</small></div>
+                                <span
+                                    style="background:var(--accent);color:var(--on-accent);padding:4px 9px;border-radius:999px;font-size:10px;font-weight:700">Pindai</span>
+                            </div>
+                            <div class="mk-tabs" style="margin:0;grid-template-columns:1fr 1fr">
+                                <button class="mk-tab active" id="mk-add-out"
+                                    onclick="setMkAddType('out')">Pengeluaran</button>
+                                <button class="mk-tab" id="mk-add-in" onclick="setMkAddType('in')">Pemasukan</button>
+                            </div>
+                            <input id="mk-add-amt" type="number" placeholder="Nominal (Rp)"
+                                style="width:100%;padding:10px;border-radius:11px;border:1px solid var(--border);background:var(--surface);color:var(--text);font-size:16px;font-weight:700">
+                            <input id="mk-add-title" type="text" placeholder="Judul (cth: Brewok Prime)"
+                                style="width:100%;padding:9px 10px;border-radius:11px;border:1px solid var(--border);background:var(--surface);color:var(--text);font-size:12px">
+                            <select id="mk-add-cat"
+                                style="width:100%;padding:9px 10px;border-radius:11px;border:1px solid var(--border);background:var(--surface);color:var(--text);font-size:12px">
+                                <option>Makan & Minum</option>
+                                <option>Transportasi</option>
+                                <option>Belanja</option>
+                                <option>Kos</option>
+                                <option>Gaji</option>
+                                <option>Penjualan</option>
+                            </select>
+                            <button onclick="mkSaveTx()"
+                                style="width:100%;padding:11px;border:0;border-radius:12px;background:var(--primary);color:var(--on-primary);font-size:12.5px;font-weight:700;cursor:pointer">Simpan
+                                Transaksi</button>
+                        </div>
+
+                        <!-- VIEW 4: DETAIL -->
+                        <div class="mk-scroll" id="mk-view-detail" style="display:none;padding:12px 14px 76px;gap:10px">
+                            <div style="display:flex;align-items:center;justify-content:space-between">
+                                <button class="mk-lock"
+                                    style="background:var(--surface-alt);color:var(--text);border-color:var(--border)"
+                                    onclick="switchMkView('home')">←</button>
+                                <b style="font-size:12.5px">Detail Transaksi</b>
+                                <span style="width:28px"></span>
+                            </div>
+                            <div
+                                style="background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:10px">
+                                <div
+                                    style="text-align:center;border-bottom:1px dashed var(--border);padding-bottom:10px">
+                                    <span id="mk-det-badge" class="pct out">Pengeluaran</span>
+                                    <div id="mk-det-amt" style="font-size:20px;font-weight:800;margin-top:6px">- Rp 0
+                                    </div>
+                                    <div id="mk-det-title" style="font-size:12.5px;font-weight:600;margin-top:2px">-
+                                    </div>
+                                </div>
+                                <div style="display:flex;justify-content:space-between;font-size:11px"><span
+                                        style="color:var(--muted)">Kategori</span><b id="mk-det-cat">-</b></div>
+                                <div style="display:flex;justify-content:space-between;font-size:11px"><span
+                                        style="color:var(--muted)">Sumber</span><b>Lokal (SQLite)</b></div>
+                            </div>
+                            <button onclick="mkDeleteTx()"
+                                style="width:100%;padding:10px;border:1px solid var(--error);border-radius:12px;background:var(--error-bg);color:var(--error);font-size:12px;font-weight:700;cursor:pointer">Hapus
+                                Transaksi</button>
+                        </div>
+
+                        <div class="mk-toast" id="mk-toast"></div>
+
+                        <div class="mk-nav">
+                            <button class="mk-nav-item active" id="mk-nav-home"
+                                onclick="switchMkView('home')">Beranda</button>
+                            <button class="mk-fab" onclick="switchMkView('add')" title="Tambah Transaksi">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2.6" stroke-linecap="round">
+                                    <path d="M12 5v14M5 12h14" />
+                                </svg>
+                            </button>
+                            <button class="mk-nav-item" id="mk-nav-cat" onclick="switchMkView('cat')">Kategori</button>
+                        </div>
+                    </div>
+
+                    <div class="feat-list">
+                        <div class="feat-card">
+                            <div class="feat-ico">⚡</div>
+                            <div>
+                                <h3>Scan Struk Otomatis (AI)</h3>
+                                <p>Foto struk makan atau belanja, nominal dan judul langsung terisi otomatis tanpa
+                                    mengetik lama.</p>
+                            </div>
+                        </div>
+                        <div class="feat-card">
+                            <div class="feat-ico">🔒</div>
+                            <div>
+                                <h3>Offline-First & Kunci PIN</h3>
+                                <p>Semua catatan disimpan lokal di SQLite HP kamu dan dilindungi PIN keamanan 4 digit.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="feat-card">
+                            <div class="feat-ico">📊</div>
+                            <div>
+                                <h3>Ringkasan Kategori Real-time</h3>
+                                <p>Pantau porsi persentase 9 kategori pengeluaran dan 6 kategori pemasukan secara
+                                    langsung.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="unduh" style="padding-top:16px">
+            <div class="container">
+                <div class="cta-box reveal">
+                    <h2>Siap Rapikan Keuangan Harianmu?</h2>
+                    <p>Unduh APK BukuBiruKu terbaru atau cek source code Flutter lengkapnya di GitHub.</p>
+                    <div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center">
+                        <a href="#" class="btn btn-accent">Download APK (~15 MB)</a>
+                        <a href="https://github.com/shamhasan" target="_blank" class="btn"
+                            style="background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.25)">Lihat
+                            di GitHub</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container footer-top">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="#" class="brand">
+                        <span class="brand-mark">
+                            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+                                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+                            </svg>
+                        </span>
+                        BukuBiruKu
+                    </a>
+                    <p>Catatan keuangan harian offline-first berbasis Flutter & SQLite dengan scan struk AI dan keamanan
+                        PIN lokal.</p>
+                    <div class="footer-cta">
+                        <a href="#unduh" class="btn btn-primary btn-sm">Unduh APK</a>
+                        <a href="https://github.com/shamhasan" target="_blank" class="btn btn-sm"
+                            style="background:var(--surface-alt);color:var(--text);border:1px solid var(--border)">GitHub</a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Navigasi</h4>
+                    <a href="#">Beranda</a>
+                    <a href="#demo">Coba Demo</a>
+                    <a href="#unduh">Unduh APK</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Fitur Utama</h4>
+                    <a href="#demo">Scan Struk AI</a>
+                    <a href="#demo">Ringkasan Kategori</a>
+                    <a href="#demo">Offline SQLite + PIN</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span><b>BukuBiruKu</b> · Dibuat dengan Flutter & SQLite</span>
+                <span>© 2026 Ihtishamul Hasan (shamhasan)</span>
+            </div>
+        </div>
+        <div class="footer-panorama">
+            <img src="assets/screenshots/footer.jpeg" alt="" loading="lazy">
+        </div>
+    </footer>
+
+    <script>
+        const MOCK_TX = [
+            { title: 'Warteg Sari Rasa', cat: 'Makan & Minum', type: 'out', amt: '- Rp 28.000' },
+            { title: 'Gaji Bulanan', cat: 'Gaji', type: 'in', amt: '+ Rp 2.000.000' },
+            { title: 'Bayar Kos', cat: 'Kos', type: 'out', amt: '- Rp 500.000' },
+            { title: 'Penjualan Produk', cat: 'Penjualan', type: 'in', amt: '+ Rp 650.000' },
+        ];
+        const MK_ICONS = {
+            'Makan & Minum': '<path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2M7 2v20M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3v7"/>',
+            'Gaji': '<rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2"/>',
+            'Kos': '<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+            'Penjualan': '<path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><circle cx="7" cy="7" r="1"/>'
+        };
+        const mkSvg = k => `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${MK_ICONS[k] || ''}</svg>`;
+
+        let mkAddType = 'out', mkSelectedIdx = 0, toastTimer;
+
+        function filterMock(f, btn) {
+            document.querySelectorAll('#mk-view-home .mk-tab').forEach(b => b.classList.remove('active'));
+            if (btn) btn.classList.add('active');
+            const rows = MOCK_TX.filter(t => f === 'all' || t.type === f);
+            document.getElementById('mk-list').innerHTML = rows.map(t => `
+                <div class="mk-tx" onclick="mkOpenDetail(${MOCK_TX.indexOf(t)})">
+                    <div class="mk-tx-ico">${mkSvg(t.cat)}</div>
+                    <div class="mk-tx-info"><b>${t.title}</b><small>${t.cat}</small></div>
+                    <span class="${t.type}">${t.amt}</span>
+                </div>`).join('');
+        }
+
+        function switchMkView(view) {
+            ['home', 'cat', 'add', 'detail'].forEach(v => {
+                const el = document.getElementById('mk-view-' + v);
+                if (el) el.style.display = v === view ? 'flex' : 'none';
+            });
+            document.getElementById('mk-nav-home').classList.toggle('active', view === 'home');
+            document.getElementById('mk-nav-cat').classList.toggle('active', view === 'cat');
+        }
+
+        function setMkAddType(t) {
+            mkAddType = t;
+            document.getElementById('mk-add-out').classList.toggle('active', t === 'out');
+            document.getElementById('mk-add-in').classList.toggle('active', t === 'in');
+        }
+
+        function mkSimulateScan() {
+            setMkAddType('out');
+            document.getElementById('mk-add-amt').value = 45000;
+            document.getElementById('mk-add-title').value = 'Brewok Prime Coffee';
+            document.getElementById('mk-add-cat').value = 'Makan & Minum';
+            mkToast('Struk berhasil dipindai (AI simulasi)');
+        }
+
+        function mkSaveTx() {
+            const amt = parseInt(document.getElementById('mk-add-amt').value) || 0;
+            const title = document.getElementById('mk-add-title').value.trim() || 'Transaksi Baru';
+            const cat = document.getElementById('mk-add-cat').value;
+            if (amt <= 0) return mkToast('Masukkan nominal > 0');
+            const sign = mkAddType === 'in' ? '+ ' : '- ';
+            MOCK_TX.unshift({ title, cat, type: mkAddType, amt: sign + 'Rp ' + amt.toLocaleString('id-ID') });
+            filterMock('all', document.querySelector('#mk-view-home .mk-tab'));
+            mkToast('Transaksi ditambahkan');
+            switchMkView('home');
+        }
+
+        function mkOpenDetail(idx) {
+            mkSelectedIdx = idx;
+            const t = MOCK_TX[idx];
+            if (!t) return;
+            const b = document.getElementById('mk-det-badge');
+            b.textContent = t.type === 'in' ? 'Pemasukan' : 'Pengeluaran';
+            b.className = 'pct ' + t.type;
+            document.getElementById('mk-det-amt').textContent = t.amt;
+            document.getElementById('mk-det-title').textContent = t.title;
+            document.getElementById('mk-det-cat').textContent = t.cat;
+            switchMkView('detail');
+        }
+
+        function mkDeleteTx() {
+            MOCK_TX.splice(mkSelectedIdx, 1);
+            filterMock('all', document.querySelector('#mk-view-home .mk-tab'));
+            mkToast('Transaksi dihapus');
+            switchMkView('home');
+        }
+
+        function mkToast(msg) {
+            const t = document.getElementById('mk-toast');
+            t.textContent = msg;
+            t.classList.add('show');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => t.classList.remove('show'), 1800);
+        }
+
+        function toggleTheme() {
+            const r = document.documentElement;
+            const dark = r.dataset.theme === 'dark';
+            r.dataset.theme = dark ? 'light' : 'dark';
+            document.querySelector('.theme-toggle').textContent = dark ? '☀' : '☾';
+        }
+
+        // Scroll Reveal Animation
+        const io = new IntersectionObserver(entries => {
+            entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
+        }, { threshold: 0.15 });
+        document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+        // Navbar transparan -> glass + Smooth Lerp Scroll Parallax (efek menyebar halus)
+        const navEl = document.querySelector('.nav');
+        const heroTitle = document.querySelector('.hero-title');
+        const heroSubject = document.querySelector('.hero-subject');
+        const heroCta = document.querySelector('.hero-cta-bar');
+        const heroSub = document.querySelector('.hero-sub');
+        const fcLeft1 = document.querySelector('.fc-left-1');
+        const fcLeft2 = document.querySelector('.fc-left-2');
+        const fcRight = document.querySelector('.fc-right');
+        const bgClouds = document.querySelectorAll('.bg-cloud');
+
+        let targetY = window.scrollY;
+        let currentY = window.scrollY;
+        let targetMX = 0, targetMY = 0;
+        let currentMX = 0, currentMY = 0;
+
+        window.addEventListener('scroll', () => {
+            targetY = window.scrollY;
+        }, { passive: true });
+
+        document.addEventListener('mousemove', e => {
+            targetMX = e.clientX / window.innerWidth - 0.5;
+            targetMY = e.clientY / window.innerHeight - 0.5;
+        });
+
+        function animateParallax() {
+            currentY += (targetY - currentY) * 0.08;
+            currentMX += (targetMX - currentMX) * 0.08;
+            currentMY += (targetMY - currentMY) * 0.08;
+
+            navEl.classList.toggle('scrolled', currentY > 40);
+
+            const vh = window.innerHeight || 800;
+            const p = Math.min(Math.max(currentY / (vh * 0.9), 0), 1);
+
+            if (p <= 1.05) {
+                if (heroTitle) {
+                    heroTitle.style.transform = `translate3d(0, ${-p * 65}px, 0) scale(${1 + p * 0.06})`;
+                    heroTitle.style.opacity = `${Math.max(1 - p * 1.45, 0)}`;
+                }
+
+                if (heroSubject) {
+                    heroSubject.style.transform = `translate3d(${currentMX * -12}px, ${p * 70 + currentMY * -10}px, 0) scale(${1 + p * 0.09})`;
+                    heroSubject.style.opacity = `${Math.max(1 - p * 1.1, 0)}`;
+                }
+
+                if (fcLeft1) {
+                    fcLeft1.style.transform = `translate3d(${-p * 170 + currentMX * 14}px, ${-p * 45 + currentMY * 14}px, 0) rotate(${-p * 6}deg)`;
+                    fcLeft1.style.opacity = `${Math.max(1 - p * 1.4, 0)}`;
+                }
+                if (fcLeft2) {
+                    fcLeft2.style.transform = `translate3d(${-p * 210 + currentMX * 22}px, ${p * 40 + currentMY * 22}px, 0) rotate(${p * 5}deg)`;
+                    fcLeft2.style.opacity = `${Math.max(1 - p * 1.4, 0)}`;
+                }
+
+                if (fcRight) {
+                    fcRight.style.transform = `translate3d(${p * 190 + currentMX * -18}px, ${-p * 55 + currentMY * -18}px, 0) rotate(${p * 6}deg)`;
+                    fcRight.style.opacity = `${Math.max(1 - p * 1.4, 0)}`;
+                }
+
+                if (heroCta) {
+                    heroCta.style.transform = `translate3d(0, ${p * 40}px, 0)`;
+                    heroCta.style.opacity = `${Math.max(1 - p * 1.6, 0)}`;
+                }
+                if (heroSub) {
+                    heroSub.style.transform = `translate3d(0, ${p * 28}px, 0)`;
+                    heroSub.style.opacity = `${Math.max(0.78 - p * 1.5, 0)}`;
+                }
+
+                bgClouds.forEach((c, i) => {
+                    const dir = i % 2 === 0 ? -1 : 1;
+                    const baseOp = document.documentElement.dataset.theme === 'dark' ? 0.32 : 0.78;
+                    const fade = Math.max(1 - p * 1.4, 0);
+                    c.style.transform = `translate3d(${dir * p * (170 + i * 35) + currentMX * (dir * 12)}px, ${-p * (40 + i * 15) + currentMY * 12}px, 0) rotate(${dir * p * 5}deg) scale(${1 + p * 0.08})`;
+                    c.style.opacity = `${baseOp * fade}`;
+                });
+            }
+
+            requestAnimationFrame(animateParallax);
+        }
+
+        // Inisialisasi awal
+        filterMock('all', document.querySelector('#mk-view-home .mk-tab.active'));
+        requestAnimationFrame(animateParallax);
+    </script>
+</body>
+
+</html>
