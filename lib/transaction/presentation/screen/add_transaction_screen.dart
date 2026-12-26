@@ -53,9 +53,9 @@ class _AddTransactionScreenState extends State<AddTransactionScreen> {
     if (picked == null || !mounted) return;
 
     try {
-      final result = await context
-          .read<TransactionProvider>()
-          .scanReceipt(File(picked.path));
+      final result = await context.read<TransactionProvider>().scanReceipt(
+        File(picked.path),
+      );
       if (!mounted || result == null) return;
 
       setState(() {
@@ -70,9 +70,9 @@ class _AddTransactionScreenState extends State<AddTransactionScreen> {
       });
     } catch (e) {
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Gagal memindai struk: $e')),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text('Gagal memindai struk: $e')));
     }
   }
 
