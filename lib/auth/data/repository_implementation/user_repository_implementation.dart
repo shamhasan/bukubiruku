@@ -1,48 +1,39 @@
-import 'package:money_tracker_app/auth/data/datasource/user_remote_datasource.dart';
-import 'package:money_tracker_app/auth/data/entities/user_model.dart';
+import 'package:money_tracker_app/auth/data/datasource/user_local_datasource.dart';
 import 'package:money_tracker_app/auth/domain/entities/user_entity.dart';
 import 'package:money_tracker_app/auth/domain/repository_interface/user_repository.dart';
 
 class UserRepositoryImplementation implements UserRepository {
-  final UserRemoteDatasource remoteDatasource;
-  UserRepositoryImplementation({required this.remoteDatasource});
+  final UserLocalDatasource localDatasource;
+
+  UserRepositoryImplementation({required this.localDatasource});
 
   @override
-  Future<UserEntity?> getCurrentUser() async {
-    final userSupabase = await remoteDatasource.getCurrentUser();
-
-    if (userSupabase != null) {
-      return UserModel.fromSupabase(userSupabase);
-    } else {
-      return null;
-    }
+  Future<UserEntity?> getCurrentUser() {
+    return localDatasource.getLocalUser();
   }
 
   @override
-  Future<UserEntity> login(String email, String password) async {
-    return UserModel.fromSupabase(
-      await remoteDatasource.login(email, password),
-    );
+  Future<UserEntity> createLocalUser(String userName, String pin) {
+    return localDatasource.createLocalUser(userName, pin);
   }
 
   @override
-  Future<void> logout() {
-    return remoteDatasource.logout();
+  Future<bool> verifyPin(String pin) {
+    return localDatasource.verifyPin(pin);
   }
 
   @override
-  Future<UserEntity> register(
-    String email,
-    String userName,
-    String password,
-  ) async {
-    return UserModel.fromSupabase(
-      await remoteDatasource.register(email, userName, password),
-    );
+  Future<void> updatePin(String newPin) {
+    return localDatasource.updatePin(newPin);
   }
-  
+
   @override
-  Future<void> updateAmount(String userId, double balance, double totalIncome, double totalExpense) {
-    return remoteDatasource.updateAmount(userId, balance, totalIncome, totalExpense);
+  Future<void> updateUsername(String userName) {
+    return localDatasource.updateUsername(userName);
+  }
+
+  @override
+  Future<void> deleteAccount() {
+    return localDatasource.deleteLocalUser();
   }
 }

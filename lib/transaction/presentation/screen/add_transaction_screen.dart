@@ -243,33 +243,12 @@ class _AddTransactionScreenState extends State<AddTransactionScreen> {
                                       transactionDate: DateTime.now(),
                                     );
 
-                                    authP.currentUser?.balance +=
-                                        transaction.type == 'income'
-                                        ? transaction.amount
-                                        : -transaction.amount;
-
-                                    authP.currentUser?.totalExpense +=
-                                        transaction.type == 'expense'
-                                        ? transaction.amount
-                                        : 0;
-
-                                    authP.currentUser?.totalIncome +=
-                                        transaction.type == 'income'
-                                        ? transaction.amount
-                                        : 0;
-
                                     final transactionSuccess =
                                         await transactionP.addTransaction(
                                           transaction,
                                         );
 
                                     if (transactionSuccess) {
-                                      await authP.updateAmount(
-                                        authP.currentUser!.id,
-                                        authP.currentUser!.balance,
-                                        authP.currentUser!.totalIncome,
-                                        authP.currentUser!.totalExpense,
-                                      );
                                       Navigator.of(context).pop();
                                     } else {
                                       ScaffoldMessenger.of(

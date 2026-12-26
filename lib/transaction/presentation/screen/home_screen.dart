@@ -16,62 +16,9 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
-  int _selectedIndex = 0;
-
-  @override
-  void initState() {
-    super.initState();
-  }
-
-  static final List<Widget> _page = [
-    const HomeScreenContent(),
-    const ProfileScreen(),
-  ];
-
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      extendBody: true,
-      body: _page[_selectedIndex],
-      bottomNavigationBar: SafeArea(
-        child: Container(
-          decoration: BoxDecoration(
-            boxShadow: [
-              BoxShadow(
-                color: Colors.black.withOpacity(0.15),
-                spreadRadius: 0,
-                blurRadius: 10, // Seberapa lembut bayangannya
-                offset: const Offset(0, 4), // Posisi bayangan (x, y)
-              ),
-            ],
-          ),
-          child: ClipRRect(
-            borderRadius: BorderRadius.only(
-              topLeft: Radius.circular(24),
-              topRight: Radius.circular(24),
-            ),
-            child: BottomNavigationBar(
-              backgroundColor: Colors.white,
-              elevation: 8,
-              type: BottomNavigationBarType.fixed,
-              currentIndex: _selectedIndex,
-              onTap: (index) {
-                setState(() {
-                  _selectedIndex = index;
-                });
-              },
-              items: const [
-                BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Home'),
-                BottomNavigationBarItem(
-                  icon: Icon(Icons.person),
-                  label: 'Profile',
-                ),
-              ],
-            ),
-          ),
-        ),
-      ),
-    );
+    return const Scaffold(body: HomeScreenContent());
   }
 }
 
@@ -146,18 +93,32 @@ class _HomeScreenContentState extends State<HomeScreenContent> {
                             fontWeight: FontWeight.bold,
                           ),
                         ),
-                        Padding(
-                          padding: const EdgeInsets.symmetric(vertical: 8.0),
-                          child: Center(
-                            child: IconButton(
+                        Row(
+                          children: [
+                            IconButton(
                               onPressed: () {},
-                              icon: Icon(
+                              icon: const Icon(
                                 Icons.notifications_outlined,
                                 size: 30,
                                 color: Colors.black,
                               ),
                             ),
-                          ),
+                            IconButton(
+                              onPressed: () {
+                                Navigator.push(
+                                  context,
+                                  MaterialPageRoute(
+                                    builder: (_) => const ProfileScreen(),
+                                  ),
+                                );
+                              },
+                              icon: const Icon(
+                                Icons.person_outline,
+                                size: 30,
+                                color: Colors.black,
+                              ),
+                            ),
+                          ],
                         ),
                       ],
                     ),
@@ -231,7 +192,7 @@ class _HomeScreenContentState extends State<HomeScreenContent> {
                                 ),
                                 SizedBox(height: 24),
                                 _buildCurrencyText(
-                                  authProvider.currentUser?.balance ?? 0,
+                                  context.watch<TransactionProvider>().balance,
                                   1.2,
                                 ),
                                 SizedBox(height: 24),
@@ -252,10 +213,9 @@ class _HomeScreenContentState extends State<HomeScreenContent> {
                                         ),
                                         SizedBox(height: 4),
                                         _buildCurrencyText(
-                                          authProvider
-                                                  .currentUser
-                                                  ?.totalIncome ??
-                                              0,
+                                          context
+                                              .watch<TransactionProvider>()
+                                              .totalIncome,
                                           0.5,
                                         ),
                                       ],
@@ -275,10 +235,9 @@ class _HomeScreenContentState extends State<HomeScreenContent> {
                                         ),
                                         SizedBox(height: 4),
                                         _buildCurrencyText(
-                                          authProvider
-                                                  .currentUser
-                                                  ?.totalExpense ??
-                                              0,
+                                          context
+                                              .watch<TransactionProvider>()
+                                              .totalExpense,
                                           0.5,
                                         ),
                                       ],

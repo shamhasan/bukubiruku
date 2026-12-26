@@ -6,6 +6,7 @@ import 'package:money_tracker_app/transaction/domain/use_case/get_transactions.d
 import 'package:money_tracker_app/transaction/domain/use_case/scan_receipt.dart';
 import 'package:money_tracker_app/transaction/domain/use_case/update_transaction.dart';
 
+
 class TransactionProvider extends ChangeNotifier {
   final AddTransaction addTransactionUseCase;
   final GetTransactions getTransactionsUseCase;
@@ -22,10 +23,20 @@ class TransactionProvider extends ChangeNotifier {
     required this.scanReceiptUseCase,
   });
 
-  String? _userId;
+  String? _userId = 'local_user';
 
   List<Transaction> _transactions = [];
   List<Transaction> get transactions => _transactions;
+
+  double get totalIncome => _transactions
+      .where((t) => t.type.toLowerCase() == 'income')
+      .fold(0.0, (sum, t) => sum + t.amount);
+
+  double get totalExpense => _transactions
+      .where((t) => t.type.toLowerCase() == 'expense')
+      .fold(0.0, (sum, t) => sum + t.amount);
+
+  double get balance => totalIncome - totalExpense;
 
   bool _isLoading = false;
   bool get isLoading => _isLoading;
@@ -35,7 +46,7 @@ class TransactionProvider extends ChangeNotifier {
 
   void setUserId(String? id) {
     _userId = id;
-    notifyListeners(); // Opsional, kalau ada UI yg berubah krn user id
+    notifyListeners();
   }
 
   Future<void> fetchTransactions() async {
@@ -72,7 +83,6 @@ class TransactionProvider extends ChangeNotifier {
       return true;
     } catch (e) {
       _isLoading = false;
-      print("error mu $e");
       notifyListeners();
       return false;
     }
