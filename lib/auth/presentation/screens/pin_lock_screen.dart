@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 import 'package:money_tracker_app/auth/presentation/provider/auth_provider.dart';
+import 'package:money_tracker_app/auth/presentation/widgets/pin_numpad.dart';
+import 'package:money_tracker_app/core/theme/app_colors.dart';
 
 class PinLockScreen extends StatefulWidget {
   const PinLockScreen({super.key});
@@ -11,7 +13,8 @@ class PinLockScreen extends StatefulWidget {
 }
 
 class _PinLockScreenState extends State<PinLockScreen> {
-  final _pinController = TextEditingController();
+  static const int _pinLength = 6;
+  String _pin = '';
   bool _canUseBiometric = false;
   String? _errorText;
 
@@ -21,30 +24,34 @@ class _PinLockScreenState extends State<PinLockScreen> {
     _checkBiometrics();
   }
 
-  @override
-  void dispose() {
-    _pinController.dispose();
-    super.dispose();
-  }
-
   Future<void> _checkBiometrics() async {
     final available = await context.read<AuthProvider>().canUseBiometrics();
-    if (mounted) {
-      setState(() => _canUseBiometric = available);
+    if (mounted) setState(() => _canUseBiometric = available);
+  }
+
+  Future<void> _onDigitPressed(String digit) async {
+    if (_pin.length >= _pinLength) return;
+    setState(() {
+      _pin += digit;
+      _errorText = null;
+    });
+    if (_pin.length == _pinLength) {
+      final ok = await context.read<AuthProvider>().unlockWithPin(_pin);
+      if (!ok && mounted) {
+        setState(() {
+          _errorText = 'PIN salah, silakan coba lagi';
+          _pin = '';
+        });
+      }
     }
   }
 
-  Future<void> _verifyPin() async {
-    final pin = _pinController.text.trim();
-    if (pin.length != 6) {
-      setState(() => _errorText = 'Masukkan 6 digit PIN');
-      return;
-    }
-    final ok = await context.read<AuthProvider>().unlockWithPin(pin);
-    if (!ok && mounted) {
-      setState(() => _errorText = 'PIN salah, silakan coba lagi');
-      _pinController.clear();
-    }
+  void _onBackspace() {
+    if (_pin.isEmpty) return;
+    setState(() {
+      _pin = _pin.substring(0, _pin.length - 1);
+      _errorText = null;
+    });
   }
 
   Future<void> _verifyBiometric({bool isResetPin = false}) async {
@@ -64,21 +71,18 @@ class _PinLockScreenState extends State<PinLockScreen> {
   }
 
   Future<void> _showResetPinDialog() async {
-    final newPinController = TextEditingController();
+    final newPinCtrl = TextEditingController();
     await showDialog(
       context: context,
       builder: (ctx) => AlertDialog(
         title: const Text('Buat PIN Baru'),
         content: TextField(
-          controller: newPinController,
+          controller: newPinCtrl,
           keyboardType: TextInputType.number,
           maxLength: 6,
           obscureText: true,
           inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-          decoration: const InputDecoration(
-            labelText: 'PIN Baru (6 digit)',
-            border: OutlineInputBorder(),
-          ),
+          decoration: const InputDecoration(labelText: 'PIN Baru (6 digit)'),
         ),
         actions: [
           TextButton(
@@ -87,9 +91,10 @@ class _PinLockScreenState extends State<PinLockScreen> {
           ),
           ElevatedButton(
             onPressed: () async {
-              final newPin = newPinController.text.trim();
-              if (newPin.length == 6) {
-                await context.read<AuthProvider>().updatePin(newPin);
+              if (newPinCtrl.text.trim().length == 6) {
+                await context.read<AuthProvider>().updatePin(
+                  newPinCtrl.text.trim(),
+                );
                 if (ctx.mounted) Navigator.pop(ctx);
                 if (mounted) {
                   ScaffoldMessenger.of(context).showSnackBar(
@@ -107,69 +112,91 @@ class _PinLockScreenState extends State<PinLockScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final colors = AppColors.of(context);
     final userName = context.watch<AuthProvider>().currentUser?.userName ?? '';
 
     return Scaffold(
-      body: SafeArea(
-        child: Center(
-          child: SingleChildScrollView(
-            padding: const EdgeInsets.all(24),
+      body: Container(
+        width: double.infinity,
+        height: double.infinity,
+        decoration: BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: [colors.gradStart, colors.gradEnd],
+          ),
+        ),
+        child: SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 20),
             child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                const Icon(
-                  Icons.lock_rounded,
-                  size: 64,
-                  color: Colors.blueAccent,
+                const Spacer(),
+                Container(
+                  width: 64,
+                  height: 64,
+                  decoration: BoxDecoration(
+                    color: Colors.white.withValues(alpha: 0.14),
+                    borderRadius: BorderRadius.circular(18),
+                  ),
+                  child: const Icon(
+                    Icons.lock_rounded,
+                    size: 32,
+                    color: Colors.white,
+                  ),
                 ),
                 const SizedBox(height: 16),
                 Text(
                   'Halo, $userName',
-                  textAlign: TextAlign.center,
                   style: const TextStyle(
+                    color: Colors.white,
                     fontSize: 22,
-                    fontWeight: FontWeight.bold,
+                    fontWeight: FontWeight.w700,
                   ),
                 ),
-                const SizedBox(height: 8),
-                const Text(
-                  'Masukkan PIN 6 digit untuk melanjutkan',
-                  textAlign: TextAlign.center,
-                  style: TextStyle(color: Colors.grey),
-                ),
-                const SizedBox(height: 32),
-                TextField(
-                  controller: _pinController,
-                  obscureText: true,
-                  keyboardType: TextInputType.number,
-                  maxLength: 6,
-                  textAlign: TextAlign.center,
-                  inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-                  decoration: InputDecoration(
-                    labelText: 'PIN',
-                    errorText: _errorText,
-                    border: const OutlineInputBorder(),
+                const SizedBox(height: 6),
+                Text(
+                  'Masukkan 6 digit PIN keamanan',
+                  style: TextStyle(
+                    color: Colors.white.withValues(alpha: 0.78),
+                    fontSize: 13,
                   ),
-                  onChanged: (val) {
-                    if (_errorText != null) setState(() => _errorText = null);
-                    if (val.length == 6) _verifyPin();
-                  },
                 ),
-                if (_canUseBiometric) ...[
-                  const SizedBox(height: 12),
-                  OutlinedButton.icon(
-                    onPressed: () => _verifyBiometric(isResetPin: false),
-                    icon: const Icon(Icons.fingerprint),
-                    label: const Text('Gunakan Biometrik'),
-                    style: OutlinedButton.styleFrom(
-                      padding: const EdgeInsets.symmetric(vertical: 14),
-                    ),
-                  ),
+                const SizedBox(height: 28),
+                AppPinDots(length: _pinLength, filledCount: _pin.length),
+                const SizedBox(height: 14),
+                SizedBox(
+                  height: 20,
+                  child: _errorText != null
+                      ? Text(
+                          _errorText!,
+                          style: TextStyle(
+                            color: colors.accent,
+                            fontSize: 12,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        )
+                      : null,
+                ),
+                const Spacer(),
+                PinNumpad(
+                  onDigitPressed: _onDigitPressed,
+                  onBackspace: _onBackspace,
+                  onBiometricPressed: _canUseBiometric
+                      ? () => _verifyBiometric()
+                      : null,
+                ),
+                const SizedBox(height: 12),
+                if (_canUseBiometric)
                   TextButton(
                     onPressed: () => _verifyBiometric(isResetPin: true),
-                    child: const Text('Lupa PIN? Reset dengan Biometrik'),
+                    child: Text(
+                      'Lupa PIN? Reset dengan Biometrik',
+                      style: TextStyle(
+                        color: Colors.white.withValues(alpha: 0.85),
+                      ),
+                    ),
                   ),
-                ],
               ],
             ),
           ),
