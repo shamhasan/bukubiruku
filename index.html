@@ -438,8 +438,8 @@
         }
 
         .fc-right {
-            right: 24px;
-            top: 120px;
+            right: 12px;
+            top: 175px;
             width: 220px;
         }
 
@@ -485,7 +485,7 @@
         .hero-sub {
             position: relative;
             z-index: 4;
-            margin-top: 14px;
+            margin-top: 26px;
             text-align: center;
             font-size: 14px;
             font-weight: 600;
@@ -1121,6 +1121,90 @@
                 text-align: left;
             }
         }
+
+        .release-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 28px 32px;
+            box-shadow: var(--shadow-sm);
+            max-width: 780px;
+            margin: 0 auto;
+        }
+
+        .release-header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .release-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 12px;
+            border-radius: 999px;
+            background: var(--success-bg);
+            color: var(--success);
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .release-meta {
+            display: inline-flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--muted);
+        }
+
+        .release-list {
+            margin: 0;
+            padding-left: 0;
+            list-style: none;
+            color: var(--muted);
+            display: grid;
+            gap: 10px;
+            line-height: 1.6;
+        }
+
+        .release-list li {
+            display: flex;
+            align-items: baseline;
+            gap: 10px;
+        }
+
+        .release-cat {
+            flex-shrink: 0;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2px 8px;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 0.03em;
+        }
+
+        .release-cat--ui {
+            background: rgba(58, 134, 232, 0.14);
+            color: var(--primary);
+        }
+
+        .release-cat--ai {
+            background: var(--success-bg);
+            color: var(--success);
+        }
+
+        .release-cat--default {
+            background: var(--surface-alt);
+            color: var(--text);
+        }
     </style>
 </head>
 
@@ -1228,7 +1312,7 @@
                                     <button class="mk-av" onclick="mkToast('Profil & Pengaturan')"
                                         title="Profil">IH</button>
                                     <b style="font-size:12px">BukuBiruKu</b>
-                                    <button class="mk-lock" onclick="mkToast('Layar Kunci PIN 4 Digit')"
+                                    <button class="mk-lock" onclick="mkToast('Layar Kunci PIN 6 Digit')"
                                         title="Kunci PIN">
                                         <svg width="13" height="13" viewBox="0 0 24 24" fill="none"
                                             stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
@@ -1403,7 +1487,7 @@
                             <div class="feat-ico">🔒</div>
                             <div>
                                 <h3>Offline-First & Kunci PIN</h3>
-                                <p>Semua catatan disimpan lokal di SQLite HP kamu dan dilindungi PIN keamanan 4 digit.
+                                <p>Semua catatan disimpan lokal di SQLite HP kamu dan dilindungi PIN keamanan 6 digit.
                                 </p>
                             </div>
                         </div>
@@ -1420,13 +1504,38 @@
             </div>
         </section>
 
-        <section id="unduh" style="padding-top:16px">
+        <section id="rilis" style="padding:8px 0 16px">
+            <div class="container">
+                <div class="release-card reveal">
+                    <div class="release-header">
+                        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+                            <h3 style="margin:0;font-size:20px;color:var(--text)">Catatan Rilis</h3>
+                            <span id="release-version" class="release-badge">v2.0.0</span>
+                            <span class="release-meta">· Des 2026 · Major Update</span>
+                        </div>
+                        <a id="release-link" href="https://github.com/shamhasan/bukubiruku/releases/tag/v2.0.0"
+                            target="_blank"
+                            style="font-size:14px;font-weight:600;color:var(--primary);text-decoration:none;white-space:nowrap">Lihat
+                            detail rilis &rarr;</a>
+                    </div>
+                    <ul id="release-changelog" class="release-list">
+                        <li><span class="release-cat release-cat--ui">UI</span><span>Tampilan baru (New UI) dengan
+                                dukungan mode terang &amp; gelap.</span></li>
+                        <li><span class="release-cat release-cat--ai">AI</span><span>Alur pencatatan keuangan dan scan
+                                struk AI yang lebih cepat.</span></li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="unduh" style="padding:8px 0 48px">
             <div class="container">
                 <div class="cta-box reveal">
                     <h2>Siap Rapikan Keuangan Harianmu?</h2>
                     <p>Unduh APK BukuBiruKu terbaru atau cek source code Flutter lengkapnya di GitHub.</p>
                     <div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center">
-                        <a href="" class="btn btn-accent">Download APK (~15 MB)</a>
+                        <a id="download-apk-btn" href="https://github.com/shamhasan/bukubiruku/releases/latest"
+                            target="_blank" class="btn btn-accent">Unduh APK (~15 MB)</a>
                         <a href="https://github.com/shamhasan/bukubiruku" target="_blank" class="btn"
                             style="background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.25)">Lihat
                             di GitHub</a>
@@ -1666,6 +1775,47 @@
 
             requestAnimationFrame(animateParallax);
         }
+
+        // Muat catatan rilis & link unduhan secara dinamis dari version.json
+        fetch('version.json', { cache: 'no-store' })
+            .then(res => res.ok ? res.json() : null)
+            .then(data => {
+                if (!data) return;
+                const verEl = document.getElementById('release-version');
+                const listEl = document.getElementById('release-changelog');
+                const linkEl = document.getElementById('release-link');
+                const dlBtn = document.getElementById('download-apk-btn');
+
+                if (verEl && data.version) verEl.textContent = `v${data.version}`;
+                if (data.version && linkEl && linkEl.getAttribute('href')?.includes('/releases/tag/')) {
+                    linkEl.href = `https://github.com/shamhasan/bukubiruku/releases/tag/v${data.version}`;
+                }
+                if (data.releaseUrl && dlBtn) {
+                    dlBtn.href = data.releaseUrl;
+                }
+                if (listEl && Array.isArray(data.changelog) && data.changelog.length > 0) {
+                    listEl.replaceChildren(...data.changelog.map(item => {
+                        const li = document.createElement('li');
+                        const badge = document.createElement('span');
+                        const lower = item.toLowerCase();
+                        if (lower.includes('ui') || lower.includes('tampilan')) {
+                            badge.className = 'release-cat release-cat--ui';
+                            badge.textContent = 'UI';
+                        } else if (lower.includes('ai') || lower.includes('struk')) {
+                            badge.className = 'release-cat release-cat--ai';
+                            badge.textContent = 'AI';
+                        } else {
+                            badge.className = 'release-cat release-cat--default';
+                            badge.textContent = 'UPDATE';
+                        }
+                        const text = document.createElement('span');
+                        text.textContent = item.endsWith('.') ? item : `${item}.`;
+                        li.append(badge, text);
+                        return li;
+                    }));
+                }
+            })
+            .catch(() => { });
 
         // Inisialisasi awal
         filterMock('all', document.querySelector('#mk-view-home .mk-tab.active'));

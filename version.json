@@ -1,0 +1,10 @@
+{
+  "version": "2.0.0",
+  "buildNumber": 2,
+  "landingUrl": "https://shamhasan.github.io/bukubiruku/",
+  "releaseUrl": "https://github.com/shamhasan/bukubiruku/releases/latest",
+  "changelog": [
+    "Tampilan baru (New UI) dengan dukungan mode terang & gelap",
+    "Alur pencatatan keuangan dan scan struk AI yang lebih cepat"
+  ]
+}
