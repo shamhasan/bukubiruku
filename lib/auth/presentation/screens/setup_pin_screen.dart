@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 import 'package:money_tracker_app/auth/presentation/provider/auth_provider.dart';
+import 'package:money_tracker_app/core/theme/app_colors.dart';
 
 class SetupPinScreen extends StatefulWidget {
   const SetupPinScreen({super.key});
@@ -35,101 +36,145 @@ class _SetupPinScreenState extends State<SetupPinScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final colors = AppColors.of(context);
     final isLoading = context.watch<AuthProvider>().isLoading;
 
     return Scaffold(
-      body: SafeArea(
-        child: Center(
-          child: SingleChildScrollView(
-            padding: const EdgeInsets.all(24),
-            child: Form(
-              key: _formKey,
+      body: Container(
+        width: double.infinity,
+        height: double.infinity,
+        decoration: BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: [colors.gradStart, colors.gradEnd],
+          ),
+        ),
+        child: SafeArea(
+          child: Center(
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.all(20),
               child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  const Icon(
-                    Icons.account_balance_wallet_rounded,
-                    size: 64,
-                    color: Colors.blueAccent,
+                  Container(
+                    width: 64,
+                    height: 64,
+                    decoration: BoxDecoration(
+                      color: Colors.white.withValues(alpha: 0.16),
+                      borderRadius: BorderRadius.circular(18),
+                    ),
+                    child: const Icon(
+                      Icons.account_balance_wallet_rounded,
+                      size: 32,
+                      color: Colors.white,
+                    ),
                   ),
                   const SizedBox(height: 16),
                   const Text(
                     'Selamat Datang di BukuBiruKu',
                     textAlign: TextAlign.center,
-                    style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
+                    style: TextStyle(
+                      color: Colors.white,
+                      fontSize: 22,
+                      fontWeight: FontWeight.w700,
+                    ),
                   ),
-                  const SizedBox(height: 8),
-                  const Text(
-                    'Buat nama profil dan PIN 6 digit untuk mengamankan catatan keuanganmu di perangkat ini.',
+                  const SizedBox(height: 6),
+                  Text(
+                    'Buat nama profil & PIN 6 digit untuk mengamankan data lokalmu.',
                     textAlign: TextAlign.center,
-                    style: TextStyle(color: Colors.grey),
-                  ),
-                  const SizedBox(height: 32),
-                  TextFormField(
-                    controller: _nameController,
-                    decoration: const InputDecoration(
-                      labelText: 'Nama Panggilan',
-                      prefixIcon: Icon(Icons.person_outline),
-                      border: OutlineInputBorder(),
+                    style: TextStyle(
+                      color: Colors.white.withValues(alpha: 0.8),
+                      fontSize: 13,
                     ),
-                    validator: (val) => (val == null || val.trim().isEmpty)
-                        ? 'Nama tidak boleh kosong'
-                        : null,
-                  ),
-                  const SizedBox(height: 16),
-                  TextFormField(
-                    controller: _pinController,
-                    obscureText: _obscurePin,
-                    keyboardType: TextInputType.number,
-                    maxLength: 6,
-                    inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-                    decoration: InputDecoration(
-                      labelText: 'PIN (6 digit)',
-                      prefixIcon: const Icon(Icons.lock_outline),
-                      border: const OutlineInputBorder(),
-                      suffixIcon: IconButton(
-                        icon: Icon(
-                          _obscurePin ? Icons.visibility_off : Icons.visibility,
-                        ),
-                        onPressed: () =>
-                            setState(() => _obscurePin = !_obscurePin),
-                      ),
-                    ),
-                    validator: (val) {
-                      if (val == null || val.length != 6) {
-                        return 'PIN harus 6 digit angka';
-                      }
-                      return null;
-                    },
-                  ),
-                  const SizedBox(height: 16),
-                  TextFormField(
-                    controller: _confirmPinController,
-                    obscureText: _obscurePin,
-                    keyboardType: TextInputType.number,
-                    maxLength: 6,
-                    inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-                    decoration: const InputDecoration(
-                      labelText: 'Konfirmasi PIN',
-                      prefixIcon: Icon(Icons.lock_reset),
-                      border: OutlineInputBorder(),
-                    ),
-                    validator: (val) {
-                      if (val != _pinController.text) {
-                        return 'PIN tidak cocok';
-                      }
-                      return null;
-                    },
                   ),
                   const SizedBox(height: 24),
-                  ElevatedButton(
-                    onPressed: isLoading ? null : _submit,
-                    style: ElevatedButton.styleFrom(
-                      padding: const EdgeInsets.symmetric(vertical: 16),
+                  Container(
+                    padding: const EdgeInsets.all(20),
+                    decoration: BoxDecoration(
+                      color: colors.surface,
+                      borderRadius: BorderRadius.circular(20),
                     ),
-                    child: isLoading
-                        ? const CircularProgressIndicator()
-                        : const Text('Mulai Gunakan Aplikasi'),
+                    child: Form(
+                      key: _formKey,
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          TextFormField(
+                            controller: _nameController,
+                            decoration: const InputDecoration(
+                              labelText: 'Nama Panggilan',
+                              prefixIcon: Icon(Icons.person_outline_rounded),
+                            ),
+                            validator: (val) =>
+                                (val == null || val.trim().isEmpty)
+                                    ? 'Nama tidak boleh kosong'
+                                    : null,
+                          ),
+                          const SizedBox(height: 14),
+                          TextFormField(
+                            controller: _pinController,
+                            obscureText: _obscurePin,
+                            keyboardType: TextInputType.number,
+                            maxLength: 6,
+                            inputFormatters: [
+                              FilteringTextInputFormatter.digitsOnly,
+                            ],
+                            decoration: InputDecoration(
+                              labelText: 'PIN (6 digit)',
+                              prefixIcon: const Icon(Icons.lock_outline_rounded),
+                              suffixIcon: IconButton(
+                                icon: Icon(
+                                  _obscurePin
+                                      ? Icons.visibility_off_outlined
+                                      : Icons.visibility_outlined,
+                                ),
+                                onPressed: () =>
+                                    setState(() => _obscurePin = !_obscurePin),
+                              ),
+                            ),
+                            validator: (val) => (val == null || val.length != 6)
+                                ? 'PIN harus 6 digit angka'
+                                : null,
+                          ),
+                          const SizedBox(height: 14),
+                          TextFormField(
+                            controller: _confirmPinController,
+                            obscureText: _obscurePin,
+                            keyboardType: TextInputType.number,
+                            maxLength: 6,
+                            inputFormatters: [
+                              FilteringTextInputFormatter.digitsOnly,
+                            ],
+                            decoration: const InputDecoration(
+                              labelText: 'Konfirmasi PIN',
+                              prefixIcon: Icon(Icons.lock_reset_rounded),
+                            ),
+                            validator: (val) => (val != _pinController.text)
+                                ? 'PIN tidak cocok'
+                                : null,
+                          ),
+                          const SizedBox(height: 20),
+                          ElevatedButton(
+                            onPressed: isLoading ? null : _submit,
+                            style: ElevatedButton.styleFrom(
+                              backgroundColor: colors.accent,
+                              foregroundColor: colors.onAccent,
+                            ),
+                            child: isLoading
+                                ? SizedBox(
+                                    width: 20,
+                                    height: 20,
+                                    child: CircularProgressIndicator(
+                                      strokeWidth: 2,
+                                      color: colors.onAccent,
+                                    ),
+                                  )
+                                : const Text('Mulai Gunakan Aplikasi'),
+                          ),
+                        ],
+                      ),
+                    ),
                   ),
                 ],
               ),

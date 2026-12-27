@@ -1,16 +1,17 @@
 import 'dart:io';
-
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:provider/provider.dart';
 import 'package:uuid/uuid.dart';
-
-import 'package:money_tracker_app/transaction/data/datasource/category.dart';
-import 'package:money_tracker_app/transaction/data/datasource/type.dart';
 import 'package:money_tracker_app/auth/presentation/provider/auth_provider.dart';
+import 'package:money_tracker_app/core/theme/app_colors.dart';
+import 'package:money_tracker_app/core/utils/formatters.dart';
 import 'package:money_tracker_app/transaction/domain/entities/transaction.dart';
 import 'package:money_tracker_app/transaction/presentation/providers/transaction_provider.dart';
+import 'package:money_tracker_app/transaction/presentation/widgets/app_category_icon.dart';
+import 'package:money_tracker_app/transaction/presentation/widgets/app_pill_tabs.dart';
+import 'package:money_tracker_app/transaction/presentation/widgets/scan_ai_banner.dart';
 
 class AddTransactionScreen extends StatefulWidget {
   const AddTransactionScreen({super.key});
@@ -20,332 +21,204 @@ class AddTransactionScreen extends StatefulWidget {
 }
 
 class _AddTransactionScreenState extends State<AddTransactionScreen> {
-  final TextEditingController _jumlahController = TextEditingController();
-  final TextEditingController _deskripsiController = TextEditingController();
-  String? _typeString;
-  String? _categoryString;
+  final _formKey = GlobalKey<FormState>();
+  final _amountController = TextEditingController();
+  final _descController = TextEditingController();
+  final _picker = ImagePicker();
 
-  TransactionProvider get transactionP =>
-      Provider.of<TransactionProvider>(context, listen: false);
+  int _typeIndex = 0; // 0 = expense, 1 = income
+  String _selectedCategory = AppCategoryIcon.expenseCategories.first;
 
-  AuthProvider get authP => Provider.of<AuthProvider>(context, listen: false);
+  String get _currentType => _typeIndex == 0 ? 'expense' : 'income';
+  List<String> get _categories => _typeIndex == 0
+      ? AppCategoryIcon.expenseCategories
+      : AppCategoryIcon.incomeCategories;
 
-  Future<void> _handleScanImage() async {
-    final picker = ImagePicker();
-    final XFile? image = await picker.pickImage(source: ImageSource.camera);
+  @override
+  void dispose() {
+    _amountController.dispose();
+    _descController.dispose();
+    super.dispose();
+  }
 
-    if (image != null) {
-      if (!mounted) {
-        return;
-      }
-      final provider = context.read<TransactionProvider>();
-      try {
-        final Transaction? scannedReceipt = await provider.scanReceipt(
-          File(image.path),
+  void _onTypeChanged(int index) {
+    setState(() {
+      _typeIndex = index;
+      _selectedCategory = _categories.first;
+    });
+  }
+
+  Future<void> _scanReceipt() async {
+    final picked = await _picker.pickImage(source: ImageSource.camera);
+    if (picked == null || !mounted) return;
+
+    try {
+      final result = await context.read<TransactionProvider>().scanReceipt(
+        File(picked.path),
+      );
+      if (!mounted || result == null) return;
+
+      setState(() {
+        _typeIndex = result.type.toLowerCase() == 'income' ? 1 : 0;
+        _descController.text = result.description;
+        _amountController.text = AppFormatters.formatNumberOnly(result.amount);
+        final match = _categories.firstWhere(
+          (c) => c.toLowerCase() == result.category.toLowerCase(),
+          orElse: () => _categories.last,
         );
+        _selectedCategory = match;
+      });
+    } catch (e) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text('Gagal memindai struk: $e')));
+    }
+  }
 
-        if (scannedReceipt != null && mounted) {
-          setState(() {
-            _jumlahController.text = scannedReceipt.amount.toInt().toString();
-            _deskripsiController.text = scannedReceipt.description;
-            _typeString =
-                scannedReceipt.type[0].toUpperCase() +
-                scannedReceipt.type.substring(1);
-            _categoryString = scannedReceipt.category;
-          });
+  Future<void> _saveTransaction() async {
+    if (!_formKey.currentState!.validate()) return;
 
-          ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(content: Text('Nota berhasil dipindai')),
-          );
-        } else {
-          ScaffoldMessenger.of(
-            context,
-          ).showSnackBar(const SnackBar(content: Text('Gagal memindai nota')));
-        }
-      }  catch (e) {
-        if (mounted) {
-          String errorMessage = 'Terjadi kesalahan: $e';
-          if (e.toString().contains('Quota exceeded')) {
-            errorMessage =
-                'Kuota AI habis atau model tidak tersedia. Coba ganti model AI.';
-          }
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text(errorMessage)),
-          );
-        }
-      }
+    final rawAmount = _amountController.text.replaceAll('.', '').trim();
+    final amount = double.tryParse(rawAmount) ?? 0;
+    if (amount <= 0) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Nominal harus lebih dari 0')),
+      );
+      return;
+    }
+
+    final userId = context.read<AuthProvider>().currentUser?.id ?? 'local_user';
+    final tx = Transaction(
+      id: const Uuid().v4(),
+      userId: userId,
+      description: _descController.text.trim(),
+      amount: amount,
+      type: _currentType,
+      category: _selectedCategory,
+      transactionDate: DateTime.now(),
+    );
+
+    final ok = await context.read<TransactionProvider>().addTransaction(tx);
+    if (!mounted) return;
+    if (ok) {
+      Navigator.pop(context);
+    } else {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Gagal menambahkan transaksi')),
+      );
     }
   }
 
   @override
   Widget build(BuildContext context) {
+    final colors = AppColors.of(context);
+    final txProvider = context.watch<TransactionProvider>();
+
     return Scaffold(
-      backgroundColor: Colors.blue[50],
-      appBar: AppBar(
-        title: const Text('Add Transaction'),
-        centerTitle: true,
-        backgroundColor: Colors.transparent,
-      ),
-      body: Padding(
-        padding: const EdgeInsets.all(8.0),
-        child: Center(
-          child: Consumer<TransactionProvider>(
-            builder:
-                (
-                  BuildContext context,
-                  TransactionProvider transactionProvider,
-                  Widget? child,
-                ) {
-                  return Stack(
-                    children: [
-                      Card(
-                        child: Padding(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 16.0,
-                            vertical: 32,
-                          ),
-                          child: Column(
-                            mainAxisSize: MainAxisSize.min,
+      backgroundColor: colors.background,
+      appBar: AppBar(title: const Text('Tambah Transaksi')),
+      body: SafeArea(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.all(20),
+          child: Form(
+            key: _formKey,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                ScanAiBanner(
+                  isScanning: txProvider.isScanning,
+                  onScanPressed: _scanReceipt,
+                ),
+                const SizedBox(height: 20),
+                AppPillTabs(
+                  tabs: const ['Pengeluaran', 'Pemasukan'],
+                  selectedIndex: _typeIndex,
+                  onChanged: _onTypeChanged,
+                ),
+                const SizedBox(height: 20),
+                Text(
+                  'Nominal',
+                  style: TextStyle(
+                    fontSize: 12,
+                    fontWeight: FontWeight.w600,
+                    color: colors.textMuted,
+                  ),
+                ),
+                const SizedBox(height: 6),
+                TextFormField(
+                  controller: _amountController,
+                  keyboardType: TextInputType.number,
+                  inputFormatters: [
+                    FilteringTextInputFormatter.digitsOnly,
+                    ThousandsSeparatorInputFormatter(),
+                  ],
+                  style: TextStyle(
+                    fontSize: 24,
+                    fontWeight: FontWeight.w700,
+                    color: colors.text,
+                  ),
+                  decoration: const InputDecoration(
+                    prefixText: 'Rp ',
+                    hintText: '0',
+                  ),
+                  validator: (val) => (val == null || val.trim().isEmpty)
+                      ? 'Nominal wajib diisi'
+                      : null,
+                ),
+                const SizedBox(height: 16),
+                TextFormField(
+                  controller: _descController,
+                  decoration: const InputDecoration(
+                    labelText: 'Judul / Deskripsi',
+                    hintText: 'Mis. Kopi Susu, Gaji Bulanan',
+                  ),
+                  validator: (val) => (val == null || val.trim().isEmpty)
+                      ? 'Deskripsi wajib diisi'
+                      : null,
+                ),
+                const SizedBox(height: 16),
+                DropdownButtonFormField<String>(
+                  initialValue: _selectedCategory,
+                  decoration: const InputDecoration(labelText: 'Kategori'),
+                  items: _categories
+                      .map(
+                        (cat) => DropdownMenuItem(
+                          value: cat,
+                          child: Row(
                             children: [
-                              TextField(
-                                controller: _deskripsiController,
-                                decoration: const InputDecoration(
-                                  labelText: 'Deskripsi Transaksi',
-                                  border: OutlineInputBorder(
-                                    borderRadius: BorderRadius.all(
-                                      Radius.circular(16),
-                                    ),
-                                  ),
-                                ),
+                              Icon(
+                                AppCategoryIcon.getIcon(cat, _currentType),
+                                size: 18,
+                                color: colors.primary,
                               ),
-                              SizedBox(height: 8),
-                              TextField(
-                                controller: _jumlahController,
-                                decoration: const InputDecoration(
-                                  labelText: 'Jumlah (Rp)',
-                                  border: OutlineInputBorder(
-                                    borderRadius: BorderRadius.all(
-                                      Radius.circular(16),
-                                    ),
-                                  ),
-                                ),
-                                keyboardType: TextInputType.number,
-                                inputFormatters: [
-                                  FilteringTextInputFormatter.digitsOnly,
-                                  CurrencyInputFormatter(),
-                                ],
-                              ),
-                              SizedBox(height: 8),
-                              DropdownButtonFormField<String>(
-                                decoration: InputDecoration(
-                                  border: OutlineInputBorder(
-                                    borderRadius: BorderRadius.all(
-                                      Radius.circular(16),
-                                    ),
-                                  ),
-                                  label: const Text('Tipe Transaksi'),
-                                ),
-                                items: [
-                                  for (var type in transactionTypes)
-                                    DropdownMenuItem(
-                                      value: type,
-                                      child: Text(type),
-                                    ),
-                                ],
-                                onChanged: (String? value) {
-                                  setState(() {
-                                    _typeString = value;
-                                    _categoryString = null;
-                                    print(_typeString);
-                                  });
-                                },
-                              ),
-                              SizedBox(height: 8),
-                              DropdownButtonFormField<String>(
-                                initialValue: _categoryString,
-                                decoration: InputDecoration(
-                                  border: OutlineInputBorder(
-                                    borderRadius: BorderRadius.all(
-                                      Radius.circular(16),
-                                    ),
-                                  ),
-                                  label: const Text('Kategori'),
-                                ),
-                                items: _typeString == 'Expense'
-                                    ? [
-                                        for (var type
-                                            in expenseTransactionCategories)
-                                          DropdownMenuItem(
-                                            value: type,
-                                            child: Text(
-                                              type[0].toUpperCase() +
-                                                  type.substring(1),
-                                            ),
-                                          ),
-                                      ]
-                                    : [
-                                        for (var type
-                                            in incomeTransactionCategories)
-                                          DropdownMenuItem(
-                                            value: type,
-                                            child: Text(
-                                              type[0].toUpperCase() +
-                                                  type.substring(1),
-                                            ),
-                                          ),
-                                      ],
-                                onChanged: (String? value) {
-                                  setState(() {
-                                    _categoryString = value;
-                                  });
-                                },
-                              ),
-
-                              const SizedBox(height: 20),
-                              Padding(
-                                padding: const EdgeInsets.all(8.0),
-                                child: ElevatedButton(
-                                  style: ElevatedButton.styleFrom(
-                                    minimumSize: const Size.fromHeight(50),
-                                    backgroundColor: Colors.green[100],
-                                  ),
-                                  onPressed: () async {
-                                    if (_typeString == null ||
-                                        _categoryString == null ||
-                                        _jumlahController.text.isEmpty ||
-                                        _deskripsiController.text.isEmpty) {
-                                      ScaffoldMessenger.of(
-                                        context,
-                                      ).showSnackBar(
-                                        const SnackBar(
-                                          content: Text(
-                                            'Lengkapi semua informasi',
-                                          ),
-                                        ),
-                                      );
-                                      return;
-                                    }
-
-                                    final Transaction transaction = Transaction(
-                                      id: Uuid().v4(),
-                                      userId: authP.currentUser?.id ?? '',
-                                      description: _deskripsiController.text,
-                                      amount:
-                                          double.tryParse(
-                                            _jumlahController.text.replaceAll(
-                                              '.',
-                                              '',
-                                            ),
-                                          ) ??
-                                          0,
-                                      type: (_typeString ?? '').toLowerCase(),
-                                      category: _categoryString ?? '',
-                                      transactionDate: DateTime.now(),
-                                    );
-
-                                    final transactionSuccess =
-                                        await transactionP.addTransaction(
-                                          transaction,
-                                        );
-
-                                    if (transactionSuccess) {
-                                      Navigator.of(context).pop();
-                                    } else {
-                                      ScaffoldMessenger.of(
-                                        context,
-                                      ).showSnackBar(
-                                        const SnackBar(
-                                          content: Text(
-                                            'Gagal menambahkan transaksi',
-                                          ),
-                                        ),
-                                      );
-                                      return;
-                                    }
-                                  },
-                                  child: Text(
-                                    'Tambah Transaksi',
-                                    style: TextStyle(
-                                      fontSize: 16,
-                                      color: Colors.green,
-                                    ),
-                                  ),
-                                ),
-                              ),
-                              Padding(
-                                padding: EdgeInsets.only(
-                                  bottom: 8,
-                                  right: 8,
-                                  left: 8,
-                                ),
-                                child: ElevatedButton(
-                                  style: ElevatedButton.styleFrom(
-                                    minimumSize: const Size.fromHeight(50),
-                                    backgroundColor: Colors.blue[100],
-                                  ),
-                                  onPressed: () {
-                                    _handleScanImage();
-                                  },
-                                  child: Text(
-                                    "Ambil Gambar",
-                                    style: TextStyle(
-                                      fontSize: 16,
-                                      color: Colors.blue,
-                                    ),
-                                  ),
-                                ),
-                              ),
+                              const SizedBox(width: 8),
+                              Text(cat),
                             ],
                           ),
                         ),
-                      ),
-                      if (transactionProvider.isScanning)
-                        Positioned.fill(
-                          child: Container(
-                            color: Colors.black.withOpacity(0.5),
-                            child: const Center(
-                              child: Column(
-                                children: [
-                                  CircularProgressIndicator(),
-                                  Text(
-                                    "Memproses data...",
-                                    style: TextStyle(color: Colors.white),
-                                  ),
-                                ],
-                              ),
-                            ),
-                          ),
-                        ),
-                    ],
-                  );
-                },
+                      )
+                      .toList(),
+                  onChanged: (val) {
+                    if (val != null) setState(() => _selectedCategory = val);
+                  },
+                ),
+                const SizedBox(height: 28),
+                ElevatedButton(
+                  onPressed: txProvider.isLoading ? null : _saveTransaction,
+                  child: txProvider.isLoading
+                      ? const SizedBox(
+                          width: 20,
+                          height: 20,
+                          child: CircularProgressIndicator(strokeWidth: 2),
+                        )
+                      : const Text('Simpan Transaksi'),
+                ),
+              ],
+            ),
           ),
         ),
       ),
-    );
-  }
-}
-
-class CurrencyInputFormatter extends TextInputFormatter {
-  @override
-  TextEditingValue formatEditUpdate(
-    TextEditingValue oldValue,
-    TextEditingValue newValue,
-  ) {
-    if (newValue.text.isEmpty) {
-      return newValue.copyWith(text: '');
-    }
-
-    final numberString = newValue.text.replaceAll('.', '');
-    final reg = RegExp(r'(\d{1,3})(?=(\d{3})+(?!\d))');
-    final formatted = numberString.replaceAllMapped(
-      reg,
-      (Match match) => '${match[1]}.',
-    );
-
-    return newValue.copyWith(
-      text: formatted,
-      selection: TextSelection.collapsed(offset: formatted.length),
     );
   }
 }
