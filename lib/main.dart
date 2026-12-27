@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
+import 'package:money_tracker_app/auth/presentation/widgets/auth_gate.dart';
 import 'package:provider/provider.dart';
 import 'package:money_tracker_app/auth/presentation/provider/auth_provider.dart';
-import 'package:money_tracker_app/auth/presentation/widget/auth_gate.dart';
+
 import 'package:money_tracker_app/core/theme/app_theme.dart';
 import 'package:money_tracker_app/core/theme/theme_provider.dart';
 import 'package:money_tracker_app/injection_container.dart' as di;

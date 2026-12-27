@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:money_tracker_app/core/services/version_check_service.dart';
+import 'package:money_tracker_app/core/widgets/update_dialog.dart';
 import 'package:provider/provider.dart';
 import 'package:money_tracker_app/auth/presentation/provider/auth_provider.dart';
 import 'package:money_tracker_app/auth/presentation/screens/profile_screen.dart';
@@ -72,6 +74,7 @@ class HomeScreenContent extends StatefulWidget {
 class _HomeScreenContentState extends State<HomeScreenContent> {
   int _filterIndex = 0;
   static const _filterTabs = ['Semua', 'Pengeluaran', 'Pemasukan'];
+  static bool _hasCheckedUpdateThisSession = false;
 
   @override
   void initState() {
@@ -83,6 +86,19 @@ class _HomeScreenContentState extends State<HomeScreenContent> {
       txProvider.setUserId(authProvider.currentUser?.id ?? 'local_user');
       txProvider.fetchTransactions();
     });
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _checkUpdateSilently();
+    });
+  }
+
+  Future<void> _checkUpdateSilently() async {
+    if (_hasCheckedUpdateThisSession) return;
+    _hasCheckedUpdateThisSession = true;
+
+    final info = await VersionCheckService().checkForUpdate();
+    if (!mounted || info == null || !info.hasUpdate) return;
+
+    await showUpdateDialog(context, info);
   }
 
   @override
@@ -106,9 +122,15 @@ class _HomeScreenContentState extends State<HomeScreenContent> {
             SliverToBoxAdapter(
               child: BalanceHeroCard(
                 userName: auth.currentUser?.userName ?? 'Pengguna',
-                formattedBalance: AppFormatters.formatRupiah(txProvider.balance),
-                formattedIncome: AppFormatters.formatRupiah(txProvider.totalIncome),
-                formattedExpense: AppFormatters.formatRupiah(txProvider.totalExpense),
+                formattedBalance: AppFormatters.formatRupiah(
+                  txProvider.balance,
+                ),
+                formattedIncome: AppFormatters.formatRupiah(
+                  txProvider.totalIncome,
+                ),
+                formattedExpense: AppFormatters.formatRupiah(
+                  txProvider.totalExpense,
+                ),
                 onProfileTap: () {
                   Navigator.push(
                     context,
@@ -126,7 +148,10 @@ class _HomeScreenContentState extends State<HomeScreenContent> {
                     Expanded(
                       child: ElevatedButton.icon(
                         onPressed: widget.onOpenAdd,
-                        icon: const Icon(Icons.document_scanner_rounded, size: 18),
+                        icon: const Icon(
+                          Icons.document_scanner_rounded,
+                          size: 18,
+                        ),
                         label: const Text('Scan Struk'),
                         style: ElevatedButton.styleFrom(
                           backgroundColor: colors.accent,
@@ -215,7 +240,9 @@ class _HomeScreenContentState extends State<HomeScreenContent> {
                     return TransactionListItem(
                       transaction: tx,
                       formattedAmount: AppFormatters.formatRupiah(tx.amount),
-                      formattedDate: AppFormatters.formatShortDate(tx.transactionDate),
+                      formattedDate: AppFormatters.formatShortDate(
+                        tx.transactionDate,
+                      ),
                       onTap: () {
                         Navigator.push(
                           context,
