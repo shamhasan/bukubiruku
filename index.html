@@ -1,4 +1,4 @@
-<!-- index.html · BukuBiruKu Landing Page · Cloud Hero + Seamless Gradient + Lerp Disperse Parallax + Transparent Navbar + Interactive 9:16 Demo · 2026-12-27 -->
+<!-- index.html · BukuBiruKu Landing Page · Cloud Hero + Seamless Gradient + Lerp Disperse Parallax + Transparent Navbar + Interactive 9:16 Demo + Release Archive + Roadmap · 2026-12-28 -->
 <!doctype html>
 <html lang="id" data-theme="light">
 
@@ -434,7 +434,6 @@
             width: 230px;
         }
 
-        /* Digeser ke bawah agar tidak menabrak huruf N pada "TANPA BEBAN" */
         .fc-right {
             right: 12px;
             top: 235px;
@@ -571,7 +570,7 @@
             overflow-y: auto;
             display: flex;
             flex-direction: column;
-            padding-bottom: 74px;
+            padding-bottom: 90px;
             scrollbar-width: none;
             animation: fadeUp .25s ease;
         }
@@ -998,15 +997,26 @@
             font-size: 15px;
         }
 
-        /* ================= RELEASE NOTES ================= */
+        /* ================= RELEASE NOTES & ROADMAP ================= */
+        .release-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            max-width: 780px;
+            margin: 0 auto;
+        }
+
         .release-card {
             background: var(--surface);
             border: 1px solid var(--border);
             border-radius: 24px;
             padding: 28px 32px;
             box-shadow: var(--shadow-sm);
-            max-width: 780px;
-            margin: 0 auto;
+            width: 100%;
+        }
+
+        .release-card--old {
+            opacity: 0.92;
         }
 
         .release-header {
@@ -1081,6 +1091,260 @@
         .release-cat--default {
             background: var(--surface-alt);
             color: var(--text);
+        }
+
+        .roadmap-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .roadmap-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 22px 24px;
+            box-shadow: var(--shadow-sm);
+            transition: transform .2s ease, border-color .2s ease;
+        }
+
+        .roadmap-card:hover {
+            transform: translateY(-2px);
+            border-color: var(--primary);
+        }
+
+        .roadmap-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 8px;
+        }
+
+        .roadmap-top h3 {
+            font-size: 16px;
+            color: var(--text);
+        }
+
+        .roadmap-card p {
+            font-size: 13.5px;
+            color: var(--muted);
+            line-height: 1.55;
+        }
+
+        .roadmap-tag {
+            flex-shrink: 0;
+            font-size: 10.5px;
+            font-weight: 700;
+            padding: 3px 9px;
+            border-radius: 999px;
+        }
+
+        .collab-box {
+            max-width: 900px;
+            margin: 24px auto 0;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 32px 24px;
+            text-align: center;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .collab-box h3 {
+            font-size: clamp(19px, 2.4vw, 24px);
+            color: var(--text);
+            margin-bottom: 8px;
+        }
+
+        .collab-box p {
+            font-size: 14px;
+            color: var(--muted);
+            max-width: 560px;
+            margin: 0 auto 20px;
+            line-height: 1.6;
+        }
+
+        .collab-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+        }
+
+        @media (max-width: 640px) {
+            .collab-box {
+                padding: 24px 18px;
+            }
+
+            .collab-actions .btn {
+                width: 100%;
+            }
+        }
+
+        .tag-next {
+            background: rgba(58, 134, 232, 0.14);
+            color: var(--primary);
+        }
+
+        .tag-concept {
+            background: var(--surface-alt);
+            color: var(--muted);
+        }
+
+        .tag-collab {
+            background: var(--success-bg);
+            color: var(--success);
+        }
+
+        /* ================= OPEN COLLABORATION & DUAL CTA ================= */
+        .collab-strip {
+            max-width: 900px;
+            margin: 32px auto 24px;
+            padding: 28px 24px;
+            text-align: center;
+            background: var(--surface-alt);
+            border: 1px dashed var(--border);
+            border-radius: 20px;
+        }
+
+        .collab-strip h3 {
+            font-size: 18px;
+            color: var(--text);
+            margin-bottom: 8px;
+        }
+
+        .collab-strip p {
+            font-size: 14px;
+            color: var(--muted);
+            max-width: 600px;
+            margin: 0 auto 16px;
+            line-height: 1.6;
+        }
+
+        .collab-pills {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .collab-pills span {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            color: var(--text);
+            font-size: 12px;
+            font-weight: 600;
+            padding: 6px 12px;
+            border-radius: 999px;
+        }
+
+        .dual-cta {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            max-width: 900px;
+            margin: 0 auto;
+            scroll-margin-top: 84px;
+        }
+
+        .dual-card {
+            border-radius: 24px;
+            padding: 32px 28px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 14px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .dual-card--primary {
+            background: linear-gradient(135deg, #061A44, #0E4AC4);
+            color: #FFFFFF;
+        }
+
+        .dual-card--open {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            color: var(--text);
+        }
+
+        .dual-eyebrow {
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            opacity: 0.8;
+        }
+
+        .dual-card--open .dual-eyebrow {
+            color: var(--primary);
+            opacity: 1;
+        }
+
+        .dual-card h3 {
+            font-size: clamp(21px, 2.4vw, 26px);
+            letter-spacing: -0.4px;
+            margin-top: -6px;
+        }
+
+        .dual-card p {
+            font-size: 14px;
+            line-height: 1.55;
+            opacity: 0.88;
+        }
+
+        .dual-card--open p {
+            color: var(--muted);
+            opacity: 1;
+        }
+
+        .dual-actions {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 16px;
+            margin-top: 6px;
+        }
+
+        .dual-link {
+            font-size: 13.5px;
+            font-weight: 700;
+            text-decoration: underline;
+            text-underline-offset: 4px;
+            transition: opacity .2s ease;
+        }
+
+        .dual-card--primary .dual-link {
+            color: var(--accent);
+        }
+
+        .dual-card--open .dual-link {
+            color: var(--primary);
+        }
+
+        .dual-link:hover {
+            opacity: 0.8;
+        }
+
+        @media (max-width: 720px) {
+            .dual-cta {
+                grid-template-columns: 1fr;
+            }
+
+            .dual-card {
+                padding: 26px 22px;
+            }
+
+            .collab-strip {
+                padding: 22px 18px;
+            }
+
+            .dual-actions .btn {
+                width: 100%;
+            }
         }
 
         /* ================= FOOTER (DUAL DAY/NIGHT + STARS) ================= */
@@ -1327,6 +1591,14 @@
                 gap: 8px;
             }
 
+            .roadmap-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .roadmap-card {
+                padding: 18px;
+            }
+
             .cta-box {
                 padding: 36px 20px;
                 border-radius: 22px;
@@ -1376,6 +1648,25 @@
                 margin-top: 8px;
             }
         }
+
+        .cta-collab-note {
+            margin: 20px auto 0;
+            font-size: 13px;
+            opacity: .84;
+        }
+
+        .cta-collab-note a {
+            color: var(--accent);
+            font-weight: 700;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+            margin-left: 4px;
+            transition: opacity .2s ease;
+        }
+
+        .cta-collab-note a:hover {
+            opacity: .85;
+        }
     </style>
 </head>
 
@@ -1395,6 +1686,8 @@
             </a>
             <nav class="nav-links">
                 <a href="#demo">Coba Demo</a>
+                <a href="#rilis">Rilis</a>
+                <a href="#roadmap">Roadmap</a>
                 <a href="#unduh">Unduh</a>
             </nav>
             <div class="nav-actions">
@@ -1563,7 +1856,7 @@
                         </div>
 
                         <!-- VIEW 3: TAMBAH TRANSAKSI -->
-                        <div class="mk-scroll" id="mk-view-add" style="display:none;padding:12px 14px 76px;gap:10px">
+                        <div class="mk-scroll" id="mk-view-add" style="display:none;padding:12px 14px 90px;gap:10px">
                             <div style="display:flex;align-items:center;justify-content:space-between">
                                 <button class="mk-lock"
                                     style="background:var(--surface-alt);color:var(--text);border-color:var(--border)"
@@ -1602,7 +1895,7 @@
                         </div>
 
                         <!-- VIEW 4: DETAIL -->
-                        <div class="mk-scroll" id="mk-view-detail" style="display:none;padding:12px 14px 76px;gap:10px">
+                        <div class="mk-scroll" id="mk-view-detail" style="display:none;padding:12px 14px 90px;gap:10px">
                             <div style="display:flex;align-items:center;justify-content:space-between">
                                 <button class="mk-lock"
                                     style="background:var(--surface-alt);color:var(--text);border-color:var(--border)"
@@ -1675,41 +1968,147 @@
             </div>
         </section>
 
-        <section id="rilis" style="padding:8px 0 16px">
+        <!-- ================= RELEASE NOTES ================= -->
+        <section id="rilis" style="padding:8px 0 24px">
             <div class="container">
-                <div class="release-card reveal">
-                    <div class="release-header">
-                        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
-                            <h3 style="margin:0;font-size:20px;color:var(--text)">Catatan Rilis</h3>
-                            <span id="release-version" class="release-badge">v2.0.0</span>
-                            <span class="release-meta">· Des 2026 · Major Update</span>
+                <div class="sec-center reveal" style="margin-bottom:28px">
+                    <span class="sec-tag">Riwayat Pembaruan</span>
+                    <h2>Catatan Rilis</h2>
+                </div>
+
+                <div class="release-stack reveal">
+                    <!-- Rilis Terbaru -->
+                    <div class="release-card">
+                        <div class="release-header">
+                            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+                                <h3 id="release-title" style="margin:0;font-size:20px;color:var(--text)">v2.0.0</h3>
+                                <span id="release-version" class="release-badge">Terbaru</span>
+                                <span class="release-meta">· Des 2026 · Major Update</span>
+                            </div>
+                            <a id="release-link" href="https://github.com/shamhasan/bukubiruku/releases/tag/v2.0.0"
+                                target="_blank"
+                                style="font-size:14px;font-weight:600;color:var(--primary);text-decoration:none;white-space:nowrap">Lihat
+                                detail rilis &rarr;</a>
                         </div>
-                        <a id="release-link" href="https://github.com/shamhasan/bukubiruku/releases/tag/v2.0.0"
-                            target="_blank"
-                            style="font-size:14px;font-weight:600;color:var(--primary);text-decoration:none;white-space:nowrap">Lihat
-                            detail rilis &rarr;</a>
+                        <ul id="release-changelog" class="release-list">
+                            <li><span class="release-cat release-cat--ui">UI</span><span>Tampilan baru (New UI) dengan
+                                    dukungan mode terang &amp; gelap.</span></li>
+                            <li><span class="release-cat release-cat--ai">AI</span><span>Alur pencatatan keuangan dan
+                                    scan struk AI yang lebih cepat.</span></li>
+                        </ul>
                     </div>
-                    <ul id="release-changelog" class="release-list">
-                        <li><span class="release-cat release-cat--ui">UI</span><span>Tampilan baru (New UI) dengan
-                                dukungan mode terang &amp; gelap.</span></li>
-                        <li><span class="release-cat release-cat--ai">AI</span><span>Alur pencatatan keuangan dan scan
-                                struk AI yang lebih cepat.</span></li>
-                    </ul>
+
+                    <!-- Arsip Rilis Sebelumnya -->
+                    <div class="release-card release-card--old">
+                        <div class="release-header">
+                            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+                                <h3 style="margin:0;font-size:18px;color:var(--text)">v1.0.0</h3>
+                                <span class="release-meta">· Jan 2026 · Initial Release</span>
+                            </div>
+                        </div>
+                        <ul class="release-list">
+                            <li><span class="release-cat release-cat--default">CORE</span><span>Pencatatan pemasukan
+                                    &amp; pengeluaran offline-first dengan SQLite lokal.</span></li>
+                            <li><span class="release-cat release-cat--default">CORE</span><span>Ringkasan persentase 9
+                                    kategori pengeluaran &amp; 6 kategori pemasukan.</span></li>
+                            <li><span class="release-cat release-cat--default">SEC</span><span>Kunci keamanan PIN 6
+                                    digit lokal tanpa perlu membuat akun.</span></li>
+                        </ul>
+                    </div>
                 </div>
             </div>
         </section>
 
-        <section id="unduh" style="padding:8px 0 48px">
+        <!-- ================= ROADMAP ================= -->
+        <!-- ================= OPEN DEVELOPMENT, ROADMAP & DUAL CTA ================= -->
+        <section id="roadmap" style="padding:48px 0 64px">
             <div class="container">
-                <div class="cta-box reveal">
-                    <h2>Siap Rapikan Keuangan Harianmu?</h2>
-                    <p>Unduh APK BukuBiruKu terbaru atau cek source code Flutter lengkapnya di GitHub.</p>
-                    <div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center">
-                        <a id="download-apk-btn" href="https://github.com/shamhasan/bukubiruku/releases/latest"
-                            target="_blank" class="btn btn-accent">Unduh APK (~15 MB)</a>
-                        <a href="https://github.com/shamhasan/bukubiruku" target="_blank" class="btn"
-                            style="background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.25)">Lihat
-                            di GitHub</a>
+                <!-- Phase 1: Vision & Open Development Header -->
+                <div class="sec-center reveal">
+                    <span class="sec-tag">Open Development</span>
+                    <h2>Arah Pengembangan Terbuka</h2>
+                    <p>Roadmap ini bukan daftar fitur yang kaku atau batas ide—melainkan gambaran arah BukuBiruKu yang
+                        bisa didiskusikan, dikritisi, dan dikembangkan bersama. Ekspansi fitur bersifat <b>modular &amp;
+                            opsional</b> sehingga prinsip <i>local-first</i> dan privasi pengguna individu tetap
+                        terjaga.</p>
+                </div>
+
+                <!-- Phase 2: Development Roadmap (2x2) -->
+                <div class="roadmap-grid reveal">
+                    <div class="roadmap-card">
+                        <div class="roadmap-top">
+                            <h3>Multi-Dompet &amp; Transfer</h3>
+                            <span class="roadmap-tag tag-next">Fondasi</span>
+                        </div>
+                        <p>Memisahkan kas tunai, rekening bank, dan e-wallet dengan pencatatan transfer antar-akun yang
+                            akurat agar arus kas tidak terhitung ganda.</p>
+                    </div>
+
+                    <div class="roadmap-card">
+                        <div class="roadmap-top">
+                            <h3>Offline-First Sync Engine</h3>
+                            <span class="roadmap-tag tag-next">Scalable</span>
+                        </div>
+                        <p>Sinkronisasi cloud opsional &amp; backup terenkripsi antar perangkat dengan <i>conflict
+                                resolution</i>—tetap cepat saat offline, sinkron saat online.</p>
+                    </div>
+
+                    <div class="roadmap-card">
+                        <div class="roadmap-top">
+                            <h3>Kolaborasi Tim &amp; Audit Log</h3>
+                            <span class="roadmap-tag tag-concept">Open Direction</span>
+                        </div>
+                        <p>Membuka peluang pemakaian untuk keluarga, organisasi, atau UMKM lewat dukungan multi-entitas,
+                            hak akses peran, dan riwayat perubahan.</p>
+                    </div>
+
+                    <div class="roadmap-card">
+                        <div class="roadmap-top">
+                            <h3>Laporan Akuntansi &amp; API</h3>
+                            <span class="roadmap-tag tag-collab">Open for Collab</span>
+                        </div>
+                        <p>Ekspor PDF/CSV terstruktur, penganggaran cerdas berbasis AI, serta webhook terbuka untuk
+                            terhubung dengan alur kerja bisnis/POS.</p>
+                    </div>
+                </div>
+
+                <!-- Phase 3: Open Collaboration / Solution Strip -->
+                <div class="collab-strip reveal">
+                    <h3>Punya Kebutuhan Serupa untuk Bisnis atau Tim?</h3>
+                    <p>BukuBiruKu dibangun dengan fondasi yang modular. Jika kamu atau timmu membutuhkan penyesuaian
+                        fitur, integrasi sistem, atau pengembangan aplikasi <i>offline-first</i> serupa, mari
+                        berdiskusi.</p>
+                    <div class="collab-pills">
+                        <span>Kustomisasi Fitur &amp; Alur Kerja</span>
+                        <span>Aplikasi Mobile &amp; Offline-First</span>
+                        <span>Integrasi AI &amp; Otomasi</span>
+                        <span>Diskusi Arsitektur &amp; Sistem</span>
+                    </div>
+                </div>
+
+                <!-- Phase 4: Dual CTA -->
+                <div id="unduh" class="dual-cta reveal">
+                    <div class="dual-card dual-card--primary">
+                        <h3>Coba BukuBiruKu</h3>
+                        <p>Unduh APK terbaru (~15 MB), offline-first dengan SQLite lokal, kunci PIN 6 digit, dan scan
+                            struk AI.</p>
+                        <div class="dual-actions">
+                            <a id="download-apk-btn" href="https://github.com/shamhasan/bukubiruku/releases/latest"
+                                target="_blank" class="btn btn-accent">Unduh APK</a>
+                            <a href="#rilis" class="dual-link">Lihat Catatan Rilis &rarr;</a>
+                        </div>
+                    </div>
+
+                    <div class="dual-card dual-card--open">
+                        <h3>Bangun Bersama</h3>
+                        <p>Punya kendala pencatatan, sistem operasional, atau butuh aplikasi serupa yang disesuaikan?
+                            Mari bahas solusinya.</p>
+                        <div class="dual-actions">
+                            <a href="https://www.linkedin.com/in/ihtishamul-hasan" target="_blank"
+                                class="btn btn-primary">Diskusi di LinkedIn</a>
+                            <a href="https://github.com/shamhasan/bukubiruku" target="_blank" class="dual-link">Lihat di
+                                GitHub &rarr;</a>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -1742,6 +2141,8 @@
                     <h4>Navigasi</h4>
                     <a href="#">Beranda</a>
                     <a href="#demo">Coba Demo</a>
+                    <a href="#rilis">Catatan Rilis</a>
+                    <a href="#roadmap">Roadmap</a>
                     <a href="#unduh">Unduh APK</a>
                 </div>
                 <div class="footer-col">
@@ -1953,12 +2354,12 @@
             .then(res => res.ok ? res.json() : null)
             .then(data => {
                 if (!data) return;
-                const verEl = document.getElementById('release-version');
+                const titleEl = document.getElementById('release-title');
                 const listEl = document.getElementById('release-changelog');
                 const linkEl = document.getElementById('release-link');
                 const dlBtn = document.getElementById('download-apk-btn');
 
-                if (verEl && data.version) verEl.textContent = `v${data.version}`;
+                if (titleEl && data.version) titleEl.textContent = `v${data.version}`;
                 if (data.version && linkEl && linkEl.getAttribute('href')?.includes('/releases/tag/')) {
                     linkEl.href = `https://github.com/shamhasan/bukubiruku/releases/tag/v${data.version}`;
                 }
